@@ -1,0 +1,14 @@
+{
+  "xion_commit": "202ce1cd4adbc7441f9c30e83fc2affa26326a6a",
+  "contracts_commit": "3d49b1db16e3f01daf9c7164428584dbc4717c0e",
+  "builder_image_id": "sha256:9db8ffbb9d042d05138b7f9f4e5f990deeb56b3d773c762ad82481fd79b75801",
+  "builder_archive_sha256": "20aed91f425ffdfa8506a20d506be55d9dc07f8a138550c8cac5828ad9671f00",
+  "source_manifest_sha256": "5b8b2afd2c4c257e962893fcd098fdb35aa8589186de625559a22a64feeaea1d",
+  "rust_generators": {
+    "buf": "1.54.0",
+    "protoc": "libprotoc 24.4",
+    "protoc_gen_prost": "0.4.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "python": "Python 3.12.16"
+  }
+}
