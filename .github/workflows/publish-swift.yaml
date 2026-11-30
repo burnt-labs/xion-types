@@ -103,5 +103,6 @@ jobs:
 
       - name: Create Podspec & Publish
         env:
+          ROOT: ${{ github.workspace }}
           COCOAPODS_TRUNK_TOKEN: ${{ secrets.COCOAPODS_TRUNK_TOKEN }}
         run: bash repo/scripts/ci/swift.sh "${{ needs.build.outputs.version }}"

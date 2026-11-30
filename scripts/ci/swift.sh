@@ -40,7 +40,9 @@ if [[ -z "$VERSION" ]]; then
   exit 1
 fi
 
-ROOT="$(git rev-parse --show-toplevel)"
+# ROOT holds swift/. The publish job checks scripts out to repo/ beside the
+# downloaded swift/ artifact, so there is no git root to find; it sets ROOT.
+ROOT="${ROOT:-$(git rev-parse --show-toplevel)}"
 cd "$ROOT/swift"
 
 # Stamp version (macOS sed vs GNU sed)
@@ -141,7 +143,7 @@ Pod::Spec.new do |spec|
   spec.homepage     = "https://github.com/burnt-labs/xion-types"
   spec.license      = { :type => "Apache-2.0" }
   spec.author       = { "Burnt Labs" => "devops@burnt.com" }
-  spec.source       = { :git => "https://github.com/burnt-labs/xion-types.git", :tag => "#{spec.version}" }
+  spec.source       = { :git => "https://github.com/burnt-labs/xion-types.git", :tag => "v#{spec.version}" }
   spec.source_files = "Sources/XionTypes/**/*.swift"
   spec.ios.deployment_target = "13.0"
   spec.osx.deployment_target = "10.15"
@@ -157,8 +159,9 @@ sed -i "s/__VERSION__/$VERSION/" XionTypes.podspec
 
 echo "Generated XionTypes.podspec"
 
-# Skip dev/prerelease versions
-if [[ "$VERSION" == 0.0.0.dev* ]] || [[ "$VERSION" == *-* ]]; then
+# Skip dev builds only. Release tags are v<major>.<minor>.<patch>-<xion sha>-<contracts sha>,
+# so every real release contains a hyphen; skipping those would publish nothing.
+if [[ "$VERSION" == 0.0.0.dev* ]] || [[ "$VERSION" == 0.0.0-dev* ]]; then
   echo "Skipping CocoaPods publish for non-stable version: $VERSION"
   exit 0
 fi
