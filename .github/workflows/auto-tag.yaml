@@ -118,7 +118,9 @@ jobs:
       - name: Create tag and GitHub release
         if: steps.parse.outputs.skip == 'false'
         env:
-          GH_TOKEN: ${{ github.token }}
+          # A release created with github.token does not fire the
+          # release: published event, so publish.yaml would never start.
+          GH_TOKEN: ${{ secrets.BURNT_PAT_GITHUB_ACTIONS_TOKEN }}
           NEW_TAG: ${{ steps.version.outputs.new_tag }}
           XION_TAG: ${{ steps.parse.outputs.xion_tag }}
           XION_SHORT: ${{ steps.parse.outputs.xion_short }}
