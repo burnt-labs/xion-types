@@ -27,8 +27,10 @@ jobs:
 
       - name: Derive version
         id: version
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
-          VERSION="${{ inputs.release_tag }}"
+          VERSION="$RELEASE_TAG"
           VERSION="${VERSION#v}"
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 

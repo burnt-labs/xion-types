@@ -29,7 +29,9 @@ jobs:
           python-version: "3.12"
 
       - name: Build wheel
-        run: bash scripts/ci/python.sh "${{ inputs.release_tag }}"
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: bash scripts/ci/python.sh "$RELEASE_TAG"
 
       - name: Upload dist
         uses: actions/upload-artifact@v7
