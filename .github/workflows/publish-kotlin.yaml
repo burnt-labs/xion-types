@@ -113,6 +113,7 @@ jobs:
 
       - name: Publish
         env:
+          ROOT: ${{ github.workspace }}
           VERSION: ${{ needs.build.outputs.version }}
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}

@@ -36,7 +36,9 @@ if [[ -z "$COMMAND" ]] || [[ -z "$VERSION" ]]; then
   exit 1
 fi
 
-ROOT="$(git rev-parse --show-toplevel)"
+# ROOT holds kotlin/. The publish job checks scripts out to repo/ next to the
+# downloaded kotlin/ artifact, so there is no git root to find; it sets ROOT.
+ROOT="${ROOT:-$(git rev-parse --show-toplevel)}"
 
 case "$COMMAND" in
   build)
