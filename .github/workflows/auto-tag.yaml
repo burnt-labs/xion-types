@@ -65,6 +65,19 @@ jobs:
           XION_SHORT="${REMAINING##*-}"
           XION_TAG="${REMAINING%-*}"
 
+          # The PR title is attacker-influenceable text, and these values end
+          # up in a git tag that publish.yaml consumes. Accept only a full
+          # SemVer 2.0.0 xion tag (build metadata allowed) and 7-hex SHAs;
+          # anything else never becomes a tag.
+          SEMVER_RE='^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(\.(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+          SHA_RE='^[0-9a-f]{7}$'
+          if ! [[ "$XION_TAG" =~ $SEMVER_RE ]] \
+            || ! [[ "$XION_SHORT" =~ $SHA_RE ]] \
+            || ! [[ "$CONTRACTS_SHORT" =~ $SHA_RE ]]; then
+            echo "::error::Refusing to tag: '$COMPOSITE_TAG' is not <semver>-<7hex>-<7hex>"
+            exit 1
+          fi
+
           # Xion major = leading integer of semver (tolerates v prefix and
           # pre-release suffixes like -rc1 or -alpha.1).
           XION_MAJOR=$(echo "$XION_TAG" | sed -E 's/^v?([0-9]+)\..*/\1/')

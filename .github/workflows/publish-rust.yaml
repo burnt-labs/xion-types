@@ -29,7 +29,9 @@ jobs:
           toolchain: stable
 
       - name: Build
-        run: bash scripts/ci/rust.sh "${{ inputs.release_tag }}"
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: bash scripts/ci/rust.sh "$RELEASE_TAG"
 
       - name: Upload rust source
         uses: actions/upload-artifact@v7
