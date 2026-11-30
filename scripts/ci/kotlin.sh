@@ -89,10 +89,10 @@ case "$COMMAND" in
     HTTP_CODE=$(curl -s -o /tmp/maven-response.txt -w '%{http_code}' \
       -u "$MAVEN_CENTRAL_USERNAME:$MAVEN_CENTRAL_PASSWORD" \
       -F "bundle=@xion-types-kotlin-bundle.zip" \
-      "https://central.sonatype.com/api/v1/publisher/upload?publishingType=USER_MANAGED")
+      "https://central.sonatype.com/api/v1/publisher/upload?publishingType=AUTOMATIC")
 
     if [[ "$HTTP_CODE" -ge 200 && "$HTTP_CODE" -lt 300 ]]; then
-      echo "Published xion-types-kotlin $VERSION to Maven Central (staged)"
+      echo "Uploaded xion-types-kotlin $VERSION to Maven Central; deployment id $(cat /tmp/maven-response.txt) (publishes automatically once validated)"
     else
       echo "Upload failed (HTTP $HTTP_CODE)" >&2
       cat /tmp/maven-response.txt >&2
