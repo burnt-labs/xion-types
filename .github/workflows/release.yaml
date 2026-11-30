@@ -289,7 +289,7 @@ jobs:
           # main requires signed commits and a git commit here is unsigned, so
           # the helper commits through the GraphQL createCommitOnBranch mutation
           # (GitHub signs it) and verifies the signature and tree. It creates
-          # $BRANCH at the current main tip, or resets it on a rerun for the
+          # $BRANCH at the current main tip, or replaces it on a rerun for the
           # same composite tag. The headline must match the PR title: auto-tag.yaml
           # parses it from the squash commit, which takes the commit message when
           # the PR has one commit and the PR title when it has several.

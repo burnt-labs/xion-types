@@ -10,10 +10,13 @@ Run from a checkout with the change staged (`git add -A`) on top of --base.
 Needs GH_TOKEN for `gh` (a PAT: PRs opened with github.token don't trigger
 the checks that auto-merge waits on).
 
-The remote branch is created at --base, or reset to it if it exists (reruns
-for the same release replace the earlier attempt, as the old force push did).
-Large changes are split into several commits, each under --max-bytes of file
-content, because the API caps request size; they squash into one on merge.
+The commits are built and verified on a temporary branch off --base, then the
+target branch is created or replaced (reruns for the same release replace the
+earlier attempt, as the old force push did) with one force-with-lease push of
+the final tip. A failed run leaves the target branch untouched, which matters
+when it already backs a PR with auto-merge enabled. Large changes are split
+into several commits, each under --max-bytes of file content, because the API
+caps request size; they squash into one on merge.
 
 createCommitOnBranch cannot set the executable bit or write symlinks, so the
 script refuses any such change, and finally compares the pushed tree with the
@@ -27,6 +30,7 @@ import base64
 import json
 import subprocess
 import sys
+import uuid
 
 MUTATION = (
     "mutation($input: CreateCommitOnBranchInput!) "
@@ -82,13 +86,9 @@ def chunk(additions, max_bytes):
     return groups
 
 
-def reset_branch(repo, branch, base):
-    ref = f"repos/{repo}/git/refs/heads/{branch}"
-    if run(["gh", "api", ref], check=False).returncode == 0:
-        run(["gh", "api", "-X", "PATCH", ref, "-f", f"sha={base}", "-F", "force=true"])
-    else:
-        run(["gh", "api", "-X", "POST", f"repos/{repo}/git/refs",
-             "-f", f"ref=refs/heads/{branch}", "-f", f"sha={base}"])
+def create_branch(repo, branch, base):
+    run(["gh", "api", "-X", "POST", f"repos/{repo}/git/refs",
+         "-f", f"ref=refs/heads/{branch}", "-f", f"sha={base}"])
 
 
 def create_commit(repo, branch, head, headline, body, adds, dels):
@@ -128,26 +128,44 @@ def main():
         sys.exit("nothing staged against --base")
     groups = chunk(additions, args.max_bytes)
 
-    reset_branch(args.repo, args.branch, args.base)
-    head, oids = args.base, []
-    for n, adds in enumerate(groups, 1):
-        headline = args.headline if len(groups) == 1 else f"{args.headline} ({n}/{len(groups)})"
-        head = create_commit(args.repo, args.branch, head, headline, args.body,
-                             adds, deletions if n == 1 else [])
-        oids.append(head)
-        print(f"commit {n}/{len(groups)}: {head} ({len(adds)} files)", file=sys.stderr)
+    # The release branch may already back an open PR with auto-merge, so it is
+    # not touched until the whole history exists and has been verified: build on
+    # a throwaway branch, then move the release branch to the final tip in one
+    # push that fails if someone else moved it since we looked.
+    ref = f"refs/heads/{args.branch}"
+    remote = run(["git", "ls-remote", "--refs", "origin", ref]).stdout.decode().splitlines()
+    old_head = next((line.split()[0] for line in remote if line.split()[1] == ref), "")
 
-    for oid in oids:
-        verified = run(["gh", "api", f"repos/{args.repo}/commits/{oid}",
-                        "--jq", ".commit.verification.verified"]).stdout.decode().strip()
-        if verified != "true":
-            sys.exit(f"commit {oid} is not verified")
+    temporary = f"signed-commits-{uuid.uuid4().hex}"
+    create_branch(args.repo, temporary, args.base)
+    try:
+        head, oids = args.base, []
+        for n, adds in enumerate(groups, 1):
+            headline = args.headline if len(groups) == 1 else f"{args.headline} ({n}/{len(groups)})"
+            head = create_commit(args.repo, temporary, head, headline, args.body,
+                                 adds, deletions if n == 1 else [])
+            oids.append(head)
+            print(f"commit {n}/{len(groups)}: {head} ({len(adds)} files)", file=sys.stderr)
 
-    run(["git", "fetch", "--no-tags", "origin", f"refs/heads/{args.branch}"])
-    pushed = run(["git", "rev-parse", "FETCH_HEAD^{tree}"]).stdout.decode().strip()
-    staged = run(["git", "write-tree"]).stdout.decode().strip()
-    if pushed != staged:
-        sys.exit(f"pushed tree {pushed} differs from staged tree {staged}")
+        for oid in oids:
+            verified = run(["gh", "api", f"repos/{args.repo}/commits/{oid}",
+                            "--jq", ".commit.verification.verified"]).stdout.decode().strip()
+            if verified != "true":
+                sys.exit(f"commit {oid} is not verified")
+
+        run(["git", "fetch", "--no-tags", "origin", f"refs/heads/{temporary}"])
+        pushed = run(["git", "rev-parse", "FETCH_HEAD^{tree}"]).stdout.decode().strip()
+        staged = run(["git", "write-tree"]).stdout.decode().strip()
+        if pushed != staged:
+            sys.exit(f"pushed tree {pushed} differs from staged tree {staged}")
+
+        # An empty expected value means the branch must not exist yet.
+        run(["git", "push", f"--force-with-lease={ref}:{old_head}", "origin", f"{head}:{ref}"])
+    finally:
+        cleanup = run(["gh", "api", "-X", "DELETE", f"repos/{args.repo}/git/refs/heads/{temporary}"],
+                      check=False)
+        if cleanup.returncode != 0:
+            print(f"warning: could not delete temporary branch {temporary}", file=sys.stderr)
     print(head)
 
 
