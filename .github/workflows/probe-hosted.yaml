@@ -1,0 +1,13 @@
+name: probe-hosted
+on:
+  push:
+    branches: [work/burntbot/probe-hosted-runners-20261130T004500Z]
+jobs:
+  probe:
+    runs-on: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        label: [ubuntu-latest, ubuntu-24.04, macos-latest, macos-15]
+    steps:
+      - run: uname -a
