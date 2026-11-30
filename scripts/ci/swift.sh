@@ -144,12 +144,15 @@ Pod::Spec.new do |spec|
   spec.license      = { :type => "Apache-2.0" }
   spec.author       = { "Burnt Labs" => "devops@burnt.com" }
   spec.source       = { :git => "https://github.com/burnt-labs/xion-types.git", :tag => "v#{spec.version}" }
-  spec.source_files = "Sources/XionTypes/**/*.swift"
+  # The podspec is validated against the git tag, where the package lives in
+  # swift/. SwiftPM splits the generated types into several targets (to dodge a
+  # SwiftPM race); CocoaPods builds one module from all of them.
+  spec.source_files = "swift/Sources/**/*.swift"
   spec.ios.deployment_target = "13.0"
   spec.osx.deployment_target = "10.15"
   spec.watchos.deployment_target = "6.0"
   spec.tvos.deployment_target = "13.0"
-  spec.dependency "SwiftProtobuf", "~> 1.25"
+  spec.dependency "SwiftProtobuf", "~> 1.28"
   spec.swift_version = "5.9"
 end
 PODSPEC
