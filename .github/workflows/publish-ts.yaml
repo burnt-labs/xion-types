@@ -95,10 +95,14 @@ jobs:
   publish:
     name: Publish to NPM
     needs: [test-dependent-projects]
-    # Stays GitHub-hosted: npm trusted publishing (OIDC) supports cloud-hosted
-    # runners only, not self-hosted ones such as Ubicloud.
+    # Stays GitHub-hosted: npm trusted publishing (OIDC) and registry provenance
+    # for this public repository are documented for cloud-hosted runners only.
+    # The org has no standard hosted capacity, so this uses the `github-linux`
+    # larger-runner group (this repository is enrolled in it).
     # https://docs.npmjs.com/trusted-publishers/
-    runs-on: ubuntu-latest
+    runs-on:
+      group: github-linux
+      labels: github-amd64
     permissions:
       contents: read
       id-token: write
