@@ -63,7 +63,7 @@ Each is a reusable `workflow_call` workflow with build → test → publish stag
 2. `release.yaml`:
    - `resolve-sources`: resolves xion and contracts refs to full SHAs
    - `generate` matrix: generates all languages in parallel
-   - `commit-and-pr`: commits to `types/<release_tag>-<xion_short>-<contracts_short>`, opens PR to main, enables auto-merge
+   - `commit-and-pr`: commits to `types/<release_tag>-<xion_short>-<contracts_short>` with `scripts/ci/helper/commit-signed.py` (GraphQL `createCommitOnBranch`, so GitHub signs the commits as main requires; built and verified on a temporary branch, then moved onto the release branch in one force-with-lease push so an open auto-merge PR never sees a partial history; no git identity or signing key in CI), opens PR to main, enables auto-merge
 3. PR auto-merges once branch protection checks pass
 4. `auto-tag.yaml` fires on the resulting push to main:
    - Parses the squash-merged commit subject to recover xion_tag and SHAs
