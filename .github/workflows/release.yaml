@@ -276,10 +276,9 @@ jobs:
 
       - name: Commit generated types
         id: commit
+        env:
+          GH_TOKEN: ${{ secrets.BURNT_PAT_GITHUB_ACTIONS_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
           git add -A
           if git diff --cached --quiet; then
             echo "No changes to commit"
@@ -287,14 +286,20 @@ jobs:
             exit 0
           fi
 
-          git commit \
-            -m "chore: generate types for $COMPOSITE_TAG" \
-            -m "xion: $RELEASE_TAG ($XION_SHA)" \
-            -m "contracts: $CONTRACTS_REF ($CONTRACTS_SHA)"
-
-          # Reruns for the same composite tag should update the same branch cleanly.
-          git fetch origin "$BRANCH" || true
-          git push --force-with-lease -u origin "$BRANCH"
+          # main requires signed commits and a git commit here is unsigned, so
+          # the helper commits through the GraphQL createCommitOnBranch mutation
+          # (GitHub signs it) and verifies the signature and tree. It creates
+          # $BRANCH at the current main tip, or resets it on a rerun for the
+          # same composite tag. The headline must match the PR title: auto-tag.yaml
+          # parses it from the squash commit, which takes the commit message when
+          # the PR has one commit and the PR title when it has several.
+          python3 scripts/ci/helper/commit-signed.py \
+            --repo "$GITHUB_REPOSITORY" \
+            --branch "$BRANCH" \
+            --base "$(git rev-parse HEAD)" \
+            --headline "chore: update types for $COMPOSITE_TAG" \
+            --body "$(printf 'xion: %s (%s)\n\ncontracts: %s (%s)' \
+              "$RELEASE_TAG" "$XION_SHA" "$CONTRACTS_REF" "$CONTRACTS_SHA")"
           echo "has_changes=true" >> "$GITHUB_OUTPUT"
 
       - name: Create Pull Request
