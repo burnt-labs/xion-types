@@ -53,6 +53,14 @@ jobs:
           path: kotlin/
           retention-days: 1
 
+      # kotlin/java-types compiles ../../java/types, so the publish job needs it.
+      - name: Upload Java sources
+        uses: actions/upload-artifact@v7
+        with:
+          name: kotlin-java-sources
+          path: java/types/
+          retention-days: 1
+
   test:
     name: Test (JDK ${{ matrix.jdk }})
     needs: [build]
@@ -104,6 +112,12 @@ jobs:
         with:
           name: kotlin-build
           path: kotlin/
+
+      - name: Download Java sources
+        uses: actions/download-artifact@v8
+        with:
+          name: kotlin-java-sources
+          path: java/types/
 
       - name: Checkout scripts
         uses: actions/checkout@v6
