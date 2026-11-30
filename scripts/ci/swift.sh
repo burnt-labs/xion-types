@@ -181,5 +181,26 @@ fi
 
 # Generated protobuf code draws ~1.2k compiler/lint warnings that fail the
 # default validation; real errors still fail it.
-pod trunk push XionTypes.podspec --allow-warnings
+# Trunk often answers 504 "Calling the GitHub commit API timed out" and still
+# registers the version a moment later (a known Trunk brown-out), so a failed
+# push is only a failure if the version never shows up on Trunk.
+trunk_has_version() {
+  curl -fsS "https://trunk.cocoapods.org/api/v1/pods/XionTypes" 2>/dev/null |
+    grep -qF "\"name\":\"$VERSION\""
+}
+push_output="$(pod trunk push XionTypes.podspec --allow-warnings 2>&1)" && pushed=true || pushed=false
+echo "$push_output"
+if [[ "$pushed" != "true" ]]; then
+  if grep -q "Unable to accept duplicate entry" <<<"$push_output"; then
+    echo "XionTypes $VERSION is already on Trunk"
+  elif grep -q "timed out" <<<"$push_output"; then
+    for _ in $(seq 1 20); do
+      trunk_has_version && break
+      sleep 30
+    done
+    trunk_has_version || { echo "XionTypes $VERSION did not appear on Trunk after the timeout" >&2; exit 1; }
+  else
+    exit 1
+  fi
+fi
 echo "Published XionTypes $VERSION to CocoaPods"
