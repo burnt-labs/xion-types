@@ -16,7 +16,11 @@ on:
 jobs:
   build:
     name: Build Swift Package
-    runs-on: macos-latest
+    # The org has no standard hosted capacity; this is the `macos-latest`
+    # larger-runner group (this repository is enrolled), addressed by runner name.
+    runs-on:
+      group: macos-latest
+      labels: macos-latest-arm64
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -50,7 +54,11 @@ jobs:
   test:
     name: Test Swift Package
     needs: [build]
-    runs-on: macos-latest
+    # The org has no standard hosted capacity; this is the `macos-latest`
+    # larger-runner group (this repository is enrolled), addressed by runner name.
+    runs-on:
+      group: macos-latest
+      labels: macos-latest-arm64
     steps:
       - name: Download package
         uses: actions/download-artifact@v8
@@ -65,7 +73,11 @@ jobs:
   publish:
     name: Publish to CocoaPods
     needs: [test, build]
-    runs-on: macos-latest
+    # The org has no standard hosted capacity; this is the `macos-latest`
+    # larger-runner group (this repository is enrolled), addressed by runner name.
+    runs-on:
+      group: macos-latest
+      labels: macos-latest-arm64
     steps:
       - name: Download package
         uses: actions/download-artifact@v8
