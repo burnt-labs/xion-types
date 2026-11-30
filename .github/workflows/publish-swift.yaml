@@ -38,8 +38,15 @@ jobs:
           VERSION="${VERSION#v}"
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
+      # Generation already splits swift/types into swift/Sources and removes it,
+      # so the committed tree has no swift/types and the script would exit 1.
       - name: Setup package structure
-        run: python3 scripts/post/swift.py
+        run: |
+          if [ -d swift/types ]; then
+            python3 scripts/post/swift.py
+          else
+            echo "swift/types absent: package structure is already generated"
+          fi
 
       - name: Stamp version & Build
         run: bash scripts/ci/swift.sh "${{ steps.version.outputs.version }}" --build
