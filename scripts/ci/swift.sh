@@ -179,5 +179,7 @@ if [[ -z "${COCOAPODS_TRUNK_TOKEN:-}" ]]; then
   exit 0
 fi
 
-pod trunk push XionTypes.podspec
+# Generated protobuf code draws ~1.2k compiler/lint warnings that fail the
+# default validation; real errors still fail it.
+pod trunk push XionTypes.podspec --allow-warnings
 echo "Published XionTypes $VERSION to CocoaPods"
