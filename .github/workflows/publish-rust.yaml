@@ -35,7 +35,12 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: rust-source
-          path: rust/
+          # Not target/: build outputs lose their execute bit in the artifact
+          # round trip, so the test job reuses stale build scripts and fails
+          # with "Permission denied".
+          path: |
+            rust/
+            !rust/target/
           retention-days: 1
 
   test:
@@ -45,7 +50,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        rust: ["1.72", "1.75", "stable"]
+        # 1.85 is the first release with edition 2024, which the current
+        # dependency tree (blake3, via ics23) needs; Cargo.lock is removed for
+        # the test, so older toolchains fail to parse the manifests.
+        rust: ["1.85", "stable"]
     steps:
       - name: Setup Rust
         uses: actions-rust-lang/setup-rust-toolchain@v1
