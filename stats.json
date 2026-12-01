@@ -12,9 +12,7 @@
     "already_posted": 0,
     "by_severity": {
       "held": {
-        "high": 2,
-        "low": 9,
-        "medium": 3
+        "low": 4
       },
       "posted": {
         "high": 1,
@@ -26,12 +24,10 @@
         "medium": 4
       }
     },
-    "duration_s": 779.5,
-    "held": 14,
+    "duration_s": 848.2,
+    "held": 4,
     "held_by_stage": {
       "no_scenario": 0,
-      "outside_diff": 0,
-      "pre_existing": 10,
       "scanner_dismissed": 4,
       "unreachable": 0
     },
@@ -44,26 +40,28 @@
       "unruled": 0
     },
     "outcomes": {
-      "posted": 13
+      "posted": 15
     },
+    "outside_diff": 0,
     "posted": 2,
+    "pre_existing": 10,
     "raised": 16,
     "refuted": 0,
-    "reviews": 13,
+    "reviews": 15,
     "tokens": {
-      "billed_input": 1335600,
-      "cache_read": 167552,
+      "billed_input": 1430094,
+      "cache_read": 193536,
       "cache_write": 0,
-      "input": 1335600,
-      "output": 21255
+      "input": 1430094,
+      "output": 22144
     },
     "tokens_per_posted_finding": {
-      "billed_input": 667800,
-      "output": 10628
+      "billed_input": 715047,
+      "output": 11072
     },
     "window_days": 30
   },
-  "generated_at": "2026-11-30T02:37:33+00:00",
+  "generated_at": "2026-12-01T02:46:20+00:00",
   "users": {
     "2xburnt": {
       "accepts": 1,
