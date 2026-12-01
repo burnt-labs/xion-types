@@ -2,8 +2,11 @@
 
 _Generated; do not edit by hand. Read full notes with memory_read._
 
+## convention
+- **Artifact-based publishers use the workspace as ROOT** (`artifact-publish-workspace-root`) ["{.github/workflows/publish-*.yaml,scripts/ci/*}"] — Kotlin and Swift publish jobs download language artifacts in
+
 ## gotcha
-- **Release tags must remain data across workflow shell boundaries** (`release-tag-shell-boundary`) [.github/workflows/*.yaml] — Release tags originate in attacker-influenceable squash subj
+- **Kotlin publication recompiles sibling Java sources** (`kotlin-publish-java-sources`) ["{kotlin/**,.github/workflows/publish-kotlin.yaml,scripts/ci/kotlin.sh}"] — `kotlin/java-types/build.gradle.kts` sets its main Java sour
 
 ## module
-- **SHA suffixes identify normal composite releases** (`composite-release-version-semantics`) [scripts/ci/*.sh] — `auto-tag.yaml` allocates releases as `v0.<xion-major>.<next
+- **Release versions carry source SHAs in the SemVer suffix** (`release-version-sha-suffix`) ["{.github/workflows/auto-tag.yaml,scripts/ci/*}"] — Production release tags are `v0.<xion_major>.<patch>-<xion_s
