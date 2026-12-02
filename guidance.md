@@ -1,6 +1,6 @@
 # Reviewer guidance
 
-Machine-maintained from weighted maintainer feedback. Initial data contains only one decision; preferences are provisional.
+Machine-maintained from weighted maintainer feedback. Only one decision is available; preferences remain provisional.
 
 ## Do not flag
 
@@ -8,4 +8,4 @@ Machine-maintained from weighted maintainer feedback. Initial data contains only
 
 ## Prioritize
 
-- **Input validation:** provisional positive signal (1 acceptance, 0 rejections; weighted score +0.3333). Continue considering well-supported input-validation findings, without treating this single decision as a strong category preference.
+- **Input validation:** retain as a provisional positive signal (1 acceptance, 0 rejections; weighted score +0.3333). Continue considering well-supported input-validation findings; this single decision does not establish a strong category preference.
