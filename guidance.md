@@ -8,4 +8,4 @@ Machine-maintained from weighted maintainer feedback. Only one decision is avail
 
 ## Prioritize
 
-- **Input validation:** retain as a provisional positive signal (1 acceptance, 0 rejections; weighted score +0.3333). Continue considering well-supported input-validation findings; this single decision does not establish a strong category preference.
+- **Input validation (provisional):** retain as a positive signal (1 acceptance, 0 rejections; weighted score +0.3333). Continue considering well-supported input-validation findings; this single decision does not establish a strong category preference.
