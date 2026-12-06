@@ -1,12 +1,13 @@
 {
   "files": {
     "guidance.md": "18ff9a2e6169930e0b0e1f376fa4f13d54afe4ad88adfdb00deb6a5a5518bdeb",
-    "memory/INDEX.md": "474f21e68e41e219b2821530a9d8060e293195e18d7859820877f2119ac504ba",
+    "memory/INDEX.md": "dc657094177bc1b2276633f2695ccd52e19514a457d3913fdbd14bd18a6f7ce1",
     "memory/notes/artifact-publish-workspace-root.md": "5f73cf6fabfaeacd741c3831850d9ceb3e523bf03a67f0e13a6e103a519dde22",
+    "memory/notes/generation-provenance-build-identity.md": "7f25d5dec1518996f426abbff470edede96c971589800af797a5ae02eeef2d70",
     "memory/notes/kotlin-publish-java-sources.md": "e92f8b401a77b9e5cb6fee883785db0b933bdfe641faf02fdff363db9ba0e75f",
     "memory/notes/release-version-sha-suffix.md": "a3a29acced7ea41f5da29cdccffa74ef4a3e3af2896475908a6306ba212d0e95",
     "stats.json": "2936f62c690f9772ac454051fdf9632f1700c8a23754d6f5d3bfe0a50344a0d3"
   },
-  "sealed": "b255a6e1880c64b4486f96ec13b48383b68c6b2d",
+  "sealed": "bb6908c294b12027cefc9188ad9283568e16231e",
   "version": 1
 }
