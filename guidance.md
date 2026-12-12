@@ -1,11 +1,11 @@
 # Reviewer guidance
 
-Machine-maintained from weighted maintainer feedback. Only one decision is available; category preferences remain provisional. Evidence requirements are unchanged.
+This file is machine-maintained from weighted maintainer feedback. Only established preferences become review rules.
 
 ## Do not flag
 
-- No exclusions established by the current feedback.
+No category exclusions are supported by the current feedback.
 
 ## Prioritize
 
-- **Input validation (provisional):** Keep considering well-supported input-validation findings (1 acceptance, 0 rejections; weighted score +0.3333). This is a limited positive signal, not a strong category preference.
+No strong category-wide priorities are established yet. Input-validation has an initial positive signal (one acceptance, no rejections; weighted score +0.3333), but this single event does not establish a strong preference.
