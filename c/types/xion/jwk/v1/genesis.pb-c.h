@@ -19,6 +19,7 @@ PROTOBUF_C__BEGIN_DECLS
 #include "xion/jwk/v1/audience.pb-c.h"
 
 typedef struct Xion__Jwk__V1__GenesisState Xion__Jwk__V1__GenesisState;
+typedef struct Xion__Jwk__V1__AudienceClaimEntry Xion__Jwk__V1__AudienceClaimEntry;
 
 
 /* --- enums --- */
@@ -41,10 +42,42 @@ struct  Xion__Jwk__V1__GenesisState
    */
   size_t n_audience_list;
   Xion__Jwk__V1__Audience **audience_list;
+  /*
+   * List of all audience claims
+   */
+  size_t n_audience_claim_list;
+  Xion__Jwk__V1__AudienceClaimEntry **audience_claim_list;
+  /*
+   * List of audience names that were deleted or renamed. Only the module
+   * authority can claim them again.
+   */
+  size_t n_retired_audience_list;
+  Xion__Jwk__V1__AudienceClaimEntry **retired_audience_list;
 };
 #define XION__JWK__V1__GENESIS_STATE__INIT \
  { PROTOBUF_C_MESSAGE_INIT (&xion__jwk__v1__genesis_state__descriptor) \
-, NULL, 0,NULL }
+, NULL, 0,NULL, 0,NULL, 0,NULL }
+
+
+/*
+ * AudienceClaimEntry is an audience name hash and the account recorded for it:
+ * the claim holder for a claim, the last admin for a retired name.
+ */
+struct  Xion__Jwk__V1__AudienceClaimEntry
+{
+  ProtobufCMessage base;
+  /*
+   * SHA-256 hash of the audience name
+   */
+  ProtobufCBinaryData aud_hash;
+  /*
+   * Bech32 account address
+   */
+  char *signer;
+};
+#define XION__JWK__V1__AUDIENCE_CLAIM_ENTRY__INIT \
+ { PROTOBUF_C_MESSAGE_INIT (&xion__jwk__v1__audience_claim_entry__descriptor) \
+, {0,NULL}, (char *)protobuf_c_empty_string }
 
 
 /* Xion__Jwk__V1__GenesisState methods */
@@ -66,10 +99,32 @@ Xion__Jwk__V1__GenesisState *
 void   xion__jwk__v1__genesis_state__free_unpacked
                      (Xion__Jwk__V1__GenesisState *message,
                       ProtobufCAllocator *allocator);
+/* Xion__Jwk__V1__AudienceClaimEntry methods */
+void   xion__jwk__v1__audience_claim_entry__init
+                     (Xion__Jwk__V1__AudienceClaimEntry         *message);
+size_t xion__jwk__v1__audience_claim_entry__get_packed_size
+                     (const Xion__Jwk__V1__AudienceClaimEntry   *message);
+size_t xion__jwk__v1__audience_claim_entry__pack
+                     (const Xion__Jwk__V1__AudienceClaimEntry   *message,
+                      uint8_t             *out);
+size_t xion__jwk__v1__audience_claim_entry__pack_to_buffer
+                     (const Xion__Jwk__V1__AudienceClaimEntry   *message,
+                      ProtobufCBuffer     *buffer);
+Xion__Jwk__V1__AudienceClaimEntry *
+       xion__jwk__v1__audience_claim_entry__unpack
+                     (ProtobufCAllocator  *allocator,
+                      size_t               len,
+                      const uint8_t       *data);
+void   xion__jwk__v1__audience_claim_entry__free_unpacked
+                     (Xion__Jwk__V1__AudienceClaimEntry *message,
+                      ProtobufCAllocator *allocator);
 /* --- per-message closures --- */
 
 typedef void (*Xion__Jwk__V1__GenesisState_Closure)
                  (const Xion__Jwk__V1__GenesisState *message,
+                  void *closure_data);
+typedef void (*Xion__Jwk__V1__AudienceClaimEntry_Closure)
+                 (const Xion__Jwk__V1__AudienceClaimEntry *message,
                   void *closure_data);
 
 /* --- services --- */
@@ -78,6 +133,7 @@ typedef void (*Xion__Jwk__V1__GenesisState_Closure)
 /* --- descriptors --- */
 
 extern const ProtobufCMessageDescriptor xion__jwk__v1__genesis_state__descriptor;
+extern const ProtobufCMessageDescriptor xion__jwk__v1__audience_claim_entry__descriptor;
 
 PROTOBUF_C__END_DECLS
 

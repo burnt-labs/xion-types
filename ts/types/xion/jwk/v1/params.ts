@@ -17,10 +17,15 @@ export interface Params {
   timeOffset: bigint;
   /** Gas required to deploy a new project/audience */
   deploymentGas: bigint;
+  /**
+   * When false (the default), only the module authority can create audience
+   * claims.
+   */
+  allowPublicClaims: boolean;
 }
 
 function createBaseParams(): Params {
-  return { timeOffset: 0n, deploymentGas: 0n };
+  return { timeOffset: 0n, deploymentGas: 0n, allowPublicClaims: false };
 }
 
 export const Params: MessageFns<Params> = {
@@ -36,6 +41,9 @@ export const Params: MessageFns<Params> = {
         throw new globalThis.Error("value provided for field message.deploymentGas of type uint64 too large");
       }
       writer.uint32(16).uint64(message.deploymentGas);
+    }
+    if (message.allowPublicClaims !== false) {
+      writer.uint32(24).bool(message.allowPublicClaims);
     }
     return writer;
   },
@@ -69,6 +77,14 @@ export const Params: MessageFns<Params> = {
             message.deploymentGas = reader.uint64() as bigint;
             continue;
           }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.allowPublicClaims = reader.bool();
+            continue;
+          }
         }
         if ((tag & 7) === 4 || tag === 0) {
           break;
@@ -93,6 +109,11 @@ export const Params: MessageFns<Params> = {
         : isSet(object.deployment_gas)
         ? BigInt(object.deployment_gas)
         : 0n,
+      allowPublicClaims: isSet(object.allowPublicClaims)
+        ? globalThis.Boolean(object.allowPublicClaims)
+        : isSet(object.allow_public_claims)
+        ? globalThis.Boolean(object.allow_public_claims)
+        : false,
     };
   },
 
@@ -103,6 +124,9 @@ export const Params: MessageFns<Params> = {
     }
     if (message.deploymentGas !== 0n) {
       obj.deploymentGas = message.deploymentGas.toString();
+    }
+    if (message.allowPublicClaims !== false) {
+      obj.allowPublicClaims = message.allowPublicClaims;
     }
     return obj;
   },
@@ -118,6 +142,7 @@ export const Params: MessageFns<Params> = {
     message.deploymentGas = (object.deploymentGas !== undefined && object.deploymentGas !== null)
       ? BigInt(object.deploymentGas)
       : 0n;
+    message.allowPublicClaims = object.allowPublicClaims ?? false;
     return message;
   },
 };

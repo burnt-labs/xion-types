@@ -8,6 +8,7 @@
 // For information on using the generated types, please see the documentation:
 //   https://github.com/apple/swift-protobuf/
 
+import Foundation
 import SwiftProtobuf
 
 // If the compiler emits an error on this type, it is because this file
@@ -39,11 +40,36 @@ struct Xion_Jwk_V1_GenesisState: Sendable {
   /// List of all audiences
   var audienceList: [Xion_Jwk_V1_Audience] = []
 
+  /// List of all audience claims
+  var audienceClaimList: [Xion_Jwk_V1_AudienceClaimEntry] = []
+
+  /// List of audience names that were deleted or renamed. Only the module
+  /// authority can claim them again.
+  var retiredAudienceList: [Xion_Jwk_V1_AudienceClaimEntry] = []
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
 
   fileprivate var _params: Xion_Jwk_V1_Params? = nil
+}
+
+/// AudienceClaimEntry is an audience name hash and the account recorded for it:
+/// the claim holder for a claim, the last admin for a retired name.
+struct Xion_Jwk_V1_AudienceClaimEntry: @unchecked Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  /// SHA-256 hash of the audience name
+  var audHash: Data = Data()
+
+  /// Bech32 account address
+  var signer: String = String()
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
@@ -55,6 +81,8 @@ extension Xion_Jwk_V1_GenesisState: SwiftProtobuf.Message, SwiftProtobuf._Messag
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     1: .same(proto: "params"),
     2: .standard(proto: "audience_list"),
+    3: .standard(proto: "audience_claim_list"),
+    4: .standard(proto: "retired_audience_list"),
   ]
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -65,6 +93,8 @@ extension Xion_Jwk_V1_GenesisState: SwiftProtobuf.Message, SwiftProtobuf._Messag
       switch fieldNumber {
       case 1: try { try decoder.decodeSingularMessageField(value: &self._params) }()
       case 2: try { try decoder.decodeRepeatedMessageField(value: &self.audienceList) }()
+      case 3: try { try decoder.decodeRepeatedMessageField(value: &self.audienceClaimList) }()
+      case 4: try { try decoder.decodeRepeatedMessageField(value: &self.retiredAudienceList) }()
       default: break
       }
     }
@@ -81,12 +111,58 @@ extension Xion_Jwk_V1_GenesisState: SwiftProtobuf.Message, SwiftProtobuf._Messag
     if !self.audienceList.isEmpty {
       try visitor.visitRepeatedMessageField(value: self.audienceList, fieldNumber: 2)
     }
+    if !self.audienceClaimList.isEmpty {
+      try visitor.visitRepeatedMessageField(value: self.audienceClaimList, fieldNumber: 3)
+    }
+    if !self.retiredAudienceList.isEmpty {
+      try visitor.visitRepeatedMessageField(value: self.retiredAudienceList, fieldNumber: 4)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
   static func ==(lhs: Xion_Jwk_V1_GenesisState, rhs: Xion_Jwk_V1_GenesisState) -> Bool {
     if lhs._params != rhs._params {return false}
     if lhs.audienceList != rhs.audienceList {return false}
+    if lhs.audienceClaimList != rhs.audienceClaimList {return false}
+    if lhs.retiredAudienceList != rhs.retiredAudienceList {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Xion_Jwk_V1_AudienceClaimEntry: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".AudienceClaimEntry"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .standard(proto: "aud_hash"),
+    2: .same(proto: "signer"),
+  ]
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularBytesField(value: &self.audHash) }()
+      case 2: try { try decoder.decodeSingularStringField(value: &self.signer) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.audHash.isEmpty {
+      try visitor.visitSingularBytesField(value: self.audHash, fieldNumber: 1)
+    }
+    if !self.signer.isEmpty {
+      try visitor.visitSingularStringField(value: self.signer, fieldNumber: 2)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Xion_Jwk_V1_AudienceClaimEntry, rhs: Xion_Jwk_V1_AudienceClaimEntry) -> Bool {
+    if lhs.audHash != rhs.audHash {return false}
+    if lhs.signer != rhs.signer {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }

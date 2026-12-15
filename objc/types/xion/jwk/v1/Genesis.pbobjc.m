@@ -36,6 +36,7 @@
 // static values in struct initializers.
 // We don't use [Foo class] because it is not a static value.
 GPBObjCClassDeclaration(Audience);
+GPBObjCClassDeclaration(AudienceClaimEntry);
 GPBObjCClassDeclaration(GenesisState);
 GPBObjCClassDeclaration(Params);
 
@@ -70,11 +71,15 @@ static GPBFileDescription GenesisRoot_FileDescription = {
 
 @dynamic hasParams, params;
 @dynamic audienceListArray, audienceListArray_Count;
+@dynamic audienceClaimListArray, audienceClaimListArray_Count;
+@dynamic retiredAudienceListArray, retiredAudienceListArray_Count;
 
 typedef struct GenesisState__storage_ {
   uint32_t _has_storage_[1];
   Params *params;
   NSMutableArray *audienceListArray;
+  NSMutableArray *audienceClaimListArray;
+  NSMutableArray *retiredAudienceListArray;
 } GenesisState__storage_;
 
 // This method is threadsafe because it is initially called
@@ -102,6 +107,24 @@ typedef struct GenesisState__storage_ {
         .flags = GPBFieldRepeated,
         .dataType = GPBDataTypeMessage,
       },
+      {
+        .name = "audienceClaimListArray",
+        .dataTypeSpecific.clazz = GPBObjCClass(AudienceClaimEntry),
+        .number = GenesisState_FieldNumber_AudienceClaimListArray,
+        .hasIndex = GPBNoHasBit,
+        .offset = (uint32_t)offsetof(GenesisState__storage_, audienceClaimListArray),
+        .flags = GPBFieldRepeated,
+        .dataType = GPBDataTypeMessage,
+      },
+      {
+        .name = "retiredAudienceListArray",
+        .dataTypeSpecific.clazz = GPBObjCClass(AudienceClaimEntry),
+        .number = GenesisState_FieldNumber_RetiredAudienceListArray,
+        .hasIndex = GPBNoHasBit,
+        .offset = (uint32_t)offsetof(GenesisState__storage_, retiredAudienceListArray),
+        .flags = GPBFieldRepeated,
+        .dataType = GPBDataTypeMessage,
+      },
     };
     GPBDescriptor *localDescriptor =
         [GPBDescriptor allocDescriptorForClass:GPBObjCClass(GenesisState)
@@ -110,6 +133,63 @@ typedef struct GenesisState__storage_ {
                                         fields:fields
                                     fieldCount:(uint32_t)(sizeof(fields) / sizeof(GPBMessageFieldDescription))
                                    storageSize:sizeof(GenesisState__storage_)
+                                         flags:(GPBDescriptorInitializationFlags)(GPBDescriptorInitializationFlag_UsesClassRefs | GPBDescriptorInitializationFlag_Proto3OptionalKnown | GPBDescriptorInitializationFlag_ClosedEnumSupportKnown)];
+    #if defined(DEBUG) && DEBUG
+      NSAssert(descriptor == nil, @"Startup recursed!");
+    #endif  // DEBUG
+    descriptor = localDescriptor;
+  }
+  return descriptor;
+}
+
+@end
+
+#pragma mark - AudienceClaimEntry
+
+@implementation AudienceClaimEntry
+
+@dynamic audHash;
+@dynamic signer;
+
+typedef struct AudienceClaimEntry__storage_ {
+  uint32_t _has_storage_[1];
+  NSData *audHash;
+  NSString *signer;
+} AudienceClaimEntry__storage_;
+
+// This method is threadsafe because it is initially called
+// in +initialize for each subclass.
++ (GPBDescriptor *)descriptor {
+  static GPBDescriptor *descriptor = nil;
+  if (!descriptor) {
+    GPB_DEBUG_CHECK_RUNTIME_VERSIONS();
+    static GPBMessageFieldDescription fields[] = {
+      {
+        .name = "audHash",
+        .dataTypeSpecific.clazz = Nil,
+        .number = AudienceClaimEntry_FieldNumber_AudHash,
+        .hasIndex = 0,
+        .offset = (uint32_t)offsetof(AudienceClaimEntry__storage_, audHash),
+        .flags = (GPBFieldFlags)(GPBFieldOptional | GPBFieldClearHasIvarOnZero),
+        .dataType = GPBDataTypeBytes,
+      },
+      {
+        .name = "signer",
+        .dataTypeSpecific.clazz = Nil,
+        .number = AudienceClaimEntry_FieldNumber_Signer,
+        .hasIndex = 1,
+        .offset = (uint32_t)offsetof(AudienceClaimEntry__storage_, signer),
+        .flags = (GPBFieldFlags)(GPBFieldOptional | GPBFieldClearHasIvarOnZero),
+        .dataType = GPBDataTypeString,
+      },
+    };
+    GPBDescriptor *localDescriptor =
+        [GPBDescriptor allocDescriptorForClass:GPBObjCClass(AudienceClaimEntry)
+                                   messageName:@"AudienceClaimEntry"
+                               fileDescription:&GenesisRoot_FileDescription
+                                        fields:fields
+                                    fieldCount:(uint32_t)(sizeof(fields) / sizeof(GPBMessageFieldDescription))
+                                   storageSize:sizeof(AudienceClaimEntry__storage_)
                                          flags:(GPBDescriptorInitializationFlags)(GPBDescriptorInitializationFlag_UsesClassRefs | GPBDescriptorInitializationFlag_Proto3OptionalKnown | GPBDescriptorInitializationFlag_ClosedEnumSupportKnown)];
     #if defined(DEBUG) && DEBUG
       NSAssert(descriptor == nil, @"Startup recursed!");

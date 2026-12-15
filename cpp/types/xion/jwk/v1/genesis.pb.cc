@@ -29,6 +29,8 @@ PROTOBUF_CONSTEXPR GenesisState::GenesisState(::_pbi::ConstantInitialized)
       /*decltype(_impl_._has_bits_)*/ {},
       /*decltype(_impl_._cached_size_)*/ {},
       /*decltype(_impl_.audience_list_)*/ {},
+      /*decltype(_impl_.audience_claim_list_)*/ {},
+      /*decltype(_impl_.retired_audience_list_)*/ {},
       /*decltype(_impl_.params_)*/ nullptr,
     } {}
 struct GenesisStateDefaultTypeInternal {
@@ -41,10 +43,33 @@ struct GenesisStateDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 GenesisStateDefaultTypeInternal _GenesisState_default_instance_;
+        template <typename>
+PROTOBUF_CONSTEXPR AudienceClaimEntry::AudienceClaimEntry(::_pbi::ConstantInitialized)
+    : _impl_{
+      /*decltype(_impl_.aud_hash_)*/ {
+          &::_pbi::fixed_address_empty_string,
+          ::_pbi::ConstantInitialized{},
+      },
+      /*decltype(_impl_.signer_)*/ {
+          &::_pbi::fixed_address_empty_string,
+          ::_pbi::ConstantInitialized{},
+      },
+      /*decltype(_impl_._cached_size_)*/ {},
+    } {}
+struct AudienceClaimEntryDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR AudienceClaimEntryDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~AudienceClaimEntryDefaultTypeInternal() {}
+  union {
+    AudienceClaimEntry _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 AudienceClaimEntryDefaultTypeInternal _AudienceClaimEntry_default_instance_;
 }  // namespace v1
 }  // namespace jwk
 }  // namespace xion
-static ::_pb::Metadata file_level_metadata_xion_2fjwk_2fv1_2fgenesis_2eproto[1];
+static ::_pb::Metadata file_level_metadata_xion_2fjwk_2fv1_2fgenesis_2eproto[2];
 static constexpr const ::_pb::EnumDescriptor**
     file_level_enum_descriptors_xion_2fjwk_2fv1_2fgenesis_2eproto = nullptr;
 static constexpr const ::_pb::ServiceDescriptor**
@@ -61,27 +86,49 @@ const ::uint32_t TableStruct_xion_2fjwk_2fv1_2fgenesis_2eproto::offsets[] PROTOB
     ~0u,  // no sizeof(Split)
     PROTOBUF_FIELD_OFFSET(::xion::jwk::v1::GenesisState, _impl_.params_),
     PROTOBUF_FIELD_OFFSET(::xion::jwk::v1::GenesisState, _impl_.audience_list_),
+    PROTOBUF_FIELD_OFFSET(::xion::jwk::v1::GenesisState, _impl_.audience_claim_list_),
+    PROTOBUF_FIELD_OFFSET(::xion::jwk::v1::GenesisState, _impl_.retired_audience_list_),
     0,
     ~0u,
+    ~0u,
+    ~0u,
+    ~0u,  // no _has_bits_
+    PROTOBUF_FIELD_OFFSET(::xion::jwk::v1::AudienceClaimEntry, _internal_metadata_),
+    ~0u,  // no _extensions_
+    ~0u,  // no _oneof_case_
+    ~0u,  // no _weak_field_map_
+    ~0u,  // no _inlined_string_donated_
+    ~0u,  // no _split_
+    ~0u,  // no sizeof(Split)
+    PROTOBUF_FIELD_OFFSET(::xion::jwk::v1::AudienceClaimEntry, _impl_.aud_hash_),
+    PROTOBUF_FIELD_OFFSET(::xion::jwk::v1::AudienceClaimEntry, _impl_.signer_),
 };
 
 static const ::_pbi::MigrationSchema
     schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
-        {0, 10, -1, sizeof(::xion::jwk::v1::GenesisState)},
+        {0, 12, -1, sizeof(::xion::jwk::v1::GenesisState)},
+        {16, -1, -1, sizeof(::xion::jwk::v1::AudienceClaimEntry)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
     &::xion::jwk::v1::_GenesisState_default_instance_._instance,
+    &::xion::jwk::v1::_AudienceClaimEntry_default_instance_._instance,
 };
 const char descriptor_table_protodef_xion_2fjwk_2fv1_2fgenesis_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
     "\n\031xion/jwk/v1/genesis.proto\022\013xion.jwk.v1"
     "\032\024gogoproto/gogo.proto\032\030xion/jwk/v1/para"
-    "ms.proto\032\032xion/jwk/v1/audience.proto\"\203\001\n"
+    "ms.proto\032\032xion/jwk/v1/audience.proto\"\265\002\n"
     "\014GenesisState\0221\n\006params\030\001 \001(\0132\023.xion.jwk"
     ".v1.ParamsB\004\310\336\037\000R\006params\022@\n\raudience_lis"
     "t\030\002 \003(\0132\025.xion.jwk.v1.AudienceB\004\310\336\037\000R\014au"
-    "dienceListB(Z&github.com/burnt-labs/xion"
-    "/x/jwk/typesb\006proto3"
+    "dienceList\022U\n\023audience_claim_list\030\003 \003(\0132"
+    "\037.xion.jwk.v1.AudienceClaimEntryB\004\310\336\037\000R\021"
+    "audienceClaimList\022Y\n\025retired_audience_li"
+    "st\030\004 \003(\0132\037.xion.jwk.v1.AudienceClaimEntr"
+    "yB\004\310\336\037\000R\023retiredAudienceList\"G\n\022Audience"
+    "ClaimEntry\022\031\n\010aud_hash\030\001 \001(\014R\007audHash\022\026\n"
+    "\006signer\030\002 \001(\tR\006signerB(Z&github.com/burn"
+    "t-labs/xion/x/jwk/typesb\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_xion_2fjwk_2fv1_2fgenesis_2eproto_deps[3] =
     {
@@ -93,13 +140,13 @@ static ::absl::once_flag descriptor_table_xion_2fjwk_2fv1_2fgenesis_2eproto_once
 const ::_pbi::DescriptorTable descriptor_table_xion_2fjwk_2fv1_2fgenesis_2eproto = {
     false,
     false,
-    300,
+    551,
     descriptor_table_protodef_xion_2fjwk_2fv1_2fgenesis_2eproto,
     "xion/jwk/v1/genesis.proto",
     &descriptor_table_xion_2fjwk_2fv1_2fgenesis_2eproto_once,
     descriptor_table_xion_2fjwk_2fv1_2fgenesis_2eproto_deps,
     3,
-    1,
+    2,
     schemas,
     file_default_instances,
     TableStruct_xion_2fjwk_2fv1_2fgenesis_2eproto::offsets,
@@ -163,6 +210,8 @@ GenesisState::GenesisState(const GenesisState& from) : ::google::protobuf::Messa
       decltype(_impl_._has_bits_){from._impl_._has_bits_},
       /*decltype(_impl_._cached_size_)*/ {},
       decltype(_impl_.audience_list_){from._impl_.audience_list_},
+      decltype(_impl_.audience_claim_list_){from._impl_.audience_claim_list_},
+      decltype(_impl_.retired_audience_list_){from._impl_.retired_audience_list_},
       decltype(_impl_.params_){nullptr},
   };
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
@@ -179,6 +228,8 @@ inline void GenesisState::SharedCtor(::_pb::Arena* arena) {
       decltype(_impl_._has_bits_){},
       /*decltype(_impl_._cached_size_)*/ {},
       decltype(_impl_.audience_list_){arena},
+      decltype(_impl_.audience_claim_list_){arena},
+      decltype(_impl_.retired_audience_list_){arena},
       decltype(_impl_.params_){nullptr},
   };
 }
@@ -190,6 +241,8 @@ GenesisState::~GenesisState() {
 inline void GenesisState::SharedDtor() {
   ABSL_DCHECK(GetArenaForAllocation() == nullptr);
   _impl_.audience_list_.~RepeatedPtrField();
+  _impl_.audience_claim_list_.~RepeatedPtrField();
+  _impl_.retired_audience_list_.~RepeatedPtrField();
   if (this != internal_default_instance()) delete _impl_.params_;
 }
 void GenesisState::SetCachedSize(int size) const {
@@ -203,6 +256,8 @@ PROTOBUF_NOINLINE void GenesisState::Clear() {
   (void) cached_has_bits;
 
   _internal_mutable_audience_list()->Clear();
+  _internal_mutable_audience_claim_list()->Clear();
+  _internal_mutable_retired_audience_list()->Clear();
   cached_has_bits = _impl_._has_bits_[0];
   if (cached_has_bits & 0x00000001u) {
     ABSL_DCHECK(_impl_.params_ != nullptr);
@@ -220,26 +275,32 @@ const char* GenesisState::_InternalParse(
 
 
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<1, 2, 2, 0, 2> GenesisState::_table_ = {
+const ::_pbi::TcParseTable<2, 4, 4, 0, 2> GenesisState::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(GenesisState, _impl_._has_bits_),
     0, // no _extensions_
-    2, 8,  // max_field_number, fast_idx_mask
+    4, 24,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967292,  // skipmap
+    4294967280,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    2,  // num_field_entries
-    2,  // num_aux_entries
+    4,  // num_field_entries
+    4,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     &_GenesisState_default_instance_._instance,
     ::_pbi::TcParser::GenericFallback,  // fallback
   }, {{
-    // repeated .xion.jwk.v1.Audience audience_list = 2 [json_name = "audienceList", (.gogoproto.nullable) = false];
+    // repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];
     {::_pbi::TcParser::FastMtR1,
-     {18, 63, 1, PROTOBUF_FIELD_OFFSET(GenesisState, _impl_.audience_list_)}},
+     {34, 63, 3, PROTOBUF_FIELD_OFFSET(GenesisState, _impl_.retired_audience_list_)}},
     // .xion.jwk.v1.Params params = 1 [json_name = "params", (.gogoproto.nullable) = false];
     {::_pbi::TcParser::FastMtS1,
      {10, 0, 0, PROTOBUF_FIELD_OFFSET(GenesisState, _impl_.params_)}},
+    // repeated .xion.jwk.v1.Audience audience_list = 2 [json_name = "audienceList", (.gogoproto.nullable) = false];
+    {::_pbi::TcParser::FastMtR1,
+     {18, 63, 1, PROTOBUF_FIELD_OFFSET(GenesisState, _impl_.audience_list_)}},
+    // repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];
+    {::_pbi::TcParser::FastMtR1,
+     {26, 63, 2, PROTOBUF_FIELD_OFFSET(GenesisState, _impl_.audience_claim_list_)}},
   }}, {{
     65535, 65535
   }}, {{
@@ -249,9 +310,17 @@ const ::_pbi::TcParseTable<1, 2, 2, 0, 2> GenesisState::_table_ = {
     // repeated .xion.jwk.v1.Audience audience_list = 2 [json_name = "audienceList", (.gogoproto.nullable) = false];
     {PROTOBUF_FIELD_OFFSET(GenesisState, _impl_.audience_list_), -1, 1,
     (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];
+    {PROTOBUF_FIELD_OFFSET(GenesisState, _impl_.audience_claim_list_), -1, 2,
+    (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];
+    {PROTOBUF_FIELD_OFFSET(GenesisState, _impl_.retired_audience_list_), -1, 3,
+    (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
   }}, {{
     {::_pbi::TcParser::GetTable<::xion::jwk::v1::Params>()},
     {::_pbi::TcParser::GetTable<::xion::jwk::v1::Audience>()},
+    {::_pbi::TcParser::GetTable<::xion::jwk::v1::AudienceClaimEntry>()},
+    {::_pbi::TcParser::GetTable<::xion::jwk::v1::AudienceClaimEntry>()},
   }}, {{
   }},
 };
@@ -279,6 +348,22 @@ const ::_pbi::TcParseTable<1, 2, 2, 0, 2> GenesisState::_table_ = {
         InternalWriteMessage(2, repfield, repfield.GetCachedSize(), target, stream);
   }
 
+  // repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_audience_claim_list_size()); i < n; i++) {
+    const auto& repfield = this->_internal_audience_claim_list().Get(i);
+    target = ::google::protobuf::internal::WireFormatLite::
+        InternalWriteMessage(3, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
+  // repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_retired_audience_list_size()); i < n; i++) {
+    const auto& repfield = this->_internal_retired_audience_list().Get(i);
+    target = ::google::protobuf::internal::WireFormatLite::
+        InternalWriteMessage(4, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target =
         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -299,6 +384,18 @@ const ::_pbi::TcParseTable<1, 2, 2, 0, 2> GenesisState::_table_ = {
   // repeated .xion.jwk.v1.Audience audience_list = 2 [json_name = "audienceList", (.gogoproto.nullable) = false];
   total_size += 1UL * this->_internal_audience_list_size();
   for (const auto& msg : this->_internal_audience_list()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+  }
+  // repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];
+  total_size += 1UL * this->_internal_audience_claim_list_size();
+  for (const auto& msg : this->_internal_audience_claim_list()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+  }
+  // repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];
+  total_size += 1UL * this->_internal_retired_audience_list_size();
+  for (const auto& msg : this->_internal_retired_audience_list()) {
     total_size +=
       ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
   }
@@ -329,6 +426,8 @@ void GenesisState::MergeImpl(::google::protobuf::Message& to_msg, const ::google
   (void) cached_has_bits;
 
   _this->_internal_mutable_audience_list()->MergeFrom(from._internal_audience_list());
+  _this->_internal_mutable_audience_claim_list()->MergeFrom(from._internal_audience_claim_list());
+  _this->_internal_mutable_retired_audience_list()->MergeFrom(from._internal_retired_audience_list());
   if ((from._impl_._has_bits_[0] & 0x00000001u) != 0) {
     _this->_internal_mutable_params()->::xion::jwk::v1::Params::MergeFrom(
         from._internal_params());
@@ -352,6 +451,8 @@ void GenesisState::InternalSwap(GenesisState* other) {
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   _impl_.audience_list_.InternalSwap(&other->_impl_.audience_list_);
+  _impl_.audience_claim_list_.InternalSwap(&other->_impl_.audience_claim_list_);
+  _impl_.retired_audience_list_.InternalSwap(&other->_impl_.retired_audience_list_);
   swap(_impl_.params_, other->_impl_.params_);
 }
 
@@ -359,6 +460,235 @@ void GenesisState::InternalSwap(GenesisState* other) {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_xion_2fjwk_2fv1_2fgenesis_2eproto_getter, &descriptor_table_xion_2fjwk_2fv1_2fgenesis_2eproto_once,
       file_level_metadata_xion_2fjwk_2fv1_2fgenesis_2eproto[0]);
+}
+// ===================================================================
+
+class AudienceClaimEntry::_Internal {
+ public:
+};
+
+AudienceClaimEntry::AudienceClaimEntry(::google::protobuf::Arena* arena)
+    : ::google::protobuf::Message(arena) {
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:xion.jwk.v1.AudienceClaimEntry)
+}
+AudienceClaimEntry::AudienceClaimEntry(const AudienceClaimEntry& from) : ::google::protobuf::Message() {
+  AudienceClaimEntry* const _this = this;
+  (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.aud_hash_){},
+      decltype(_impl_.signer_){},
+      /*decltype(_impl_._cached_size_)*/ {},
+  };
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  _impl_.aud_hash_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        _impl_.aud_hash_.Set("", GetArenaForAllocation());
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_aud_hash().empty()) {
+    _this->_impl_.aud_hash_.Set(from._internal_aud_hash(), _this->GetArenaForAllocation());
+  }
+  _impl_.signer_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        _impl_.signer_.Set("", GetArenaForAllocation());
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_signer().empty()) {
+    _this->_impl_.signer_.Set(from._internal_signer(), _this->GetArenaForAllocation());
+  }
+
+  // @@protoc_insertion_point(copy_constructor:xion.jwk.v1.AudienceClaimEntry)
+}
+inline void AudienceClaimEntry::SharedCtor(::_pb::Arena* arena) {
+  (void)arena;
+  new (&_impl_) Impl_{
+      decltype(_impl_.aud_hash_){},
+      decltype(_impl_.signer_){},
+      /*decltype(_impl_._cached_size_)*/ {},
+  };
+  _impl_.aud_hash_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        _impl_.aud_hash_.Set("", GetArenaForAllocation());
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.signer_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        _impl_.signer_.Set("", GetArenaForAllocation());
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+AudienceClaimEntry::~AudienceClaimEntry() {
+  // @@protoc_insertion_point(destructor:xion.jwk.v1.AudienceClaimEntry)
+  _internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  SharedDtor();
+}
+inline void AudienceClaimEntry::SharedDtor() {
+  ABSL_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.aud_hash_.Destroy();
+  _impl_.signer_.Destroy();
+}
+void AudienceClaimEntry::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+PROTOBUF_NOINLINE void AudienceClaimEntry::Clear() {
+// @@protoc_insertion_point(message_clear_start:xion.jwk.v1.AudienceClaimEntry)
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.aud_hash_.ClearToEmpty();
+  _impl_.signer_.ClearToEmpty();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+const char* AudienceClaimEntry::_InternalParse(
+    const char* ptr, ::_pbi::ParseContext* ctx) {
+  ptr = ::_pbi::TcParser::ParseLoop(this, ptr, ctx, &_table_.header);
+  return ptr;
+}
+
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<1, 2, 0, 45, 2> AudienceClaimEntry::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    2, 8,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967292,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    2,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    &_AudienceClaimEntry_default_instance_._instance,
+    ::_pbi::TcParser::GenericFallback,  // fallback
+  }, {{
+    // string signer = 2 [json_name = "signer"];
+    {::_pbi::TcParser::FastUS1,
+     {18, 63, 0, PROTOBUF_FIELD_OFFSET(AudienceClaimEntry, _impl_.signer_)}},
+    // bytes aud_hash = 1 [json_name = "audHash"];
+    {::_pbi::TcParser::FastBS1,
+     {10, 63, 0, PROTOBUF_FIELD_OFFSET(AudienceClaimEntry, _impl_.aud_hash_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // bytes aud_hash = 1 [json_name = "audHash"];
+    {PROTOBUF_FIELD_OFFSET(AudienceClaimEntry, _impl_.aud_hash_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kBytes | ::_fl::kRepAString)},
+    // string signer = 2 [json_name = "signer"];
+    {PROTOBUF_FIELD_OFFSET(AudienceClaimEntry, _impl_.signer_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kUtf8String | ::_fl::kRepAString)},
+  }},
+  // no aux_entries
+  {{
+    "\36\0\6\0\0\0\0\0"
+    "xion.jwk.v1.AudienceClaimEntry"
+    "signer"
+  }},
+};
+
+::uint8_t* AudienceClaimEntry::_InternalSerialize(
+    ::uint8_t* target,
+    ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:xion.jwk.v1.AudienceClaimEntry)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  // bytes aud_hash = 1 [json_name = "audHash"];
+  if (!this->_internal_aud_hash().empty()) {
+    const std::string& _s = this->_internal_aud_hash();
+    target = stream->WriteBytesMaybeAliased(1, _s, target);
+  }
+
+  // string signer = 2 [json_name = "signer"];
+  if (!this->_internal_signer().empty()) {
+    const std::string& _s = this->_internal_signer();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "xion.jwk.v1.AudienceClaimEntry.signer");
+    target = stream->WriteStringMaybeAliased(2, _s, target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:xion.jwk.v1.AudienceClaimEntry)
+  return target;
+}
+
+::size_t AudienceClaimEntry::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:xion.jwk.v1.AudienceClaimEntry)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // bytes aud_hash = 1 [json_name = "audHash"];
+  if (!this->_internal_aud_hash().empty()) {
+    total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
+                                    this->_internal_aud_hash());
+  }
+
+  // string signer = 2 [json_name = "signer"];
+  if (!this->_internal_signer().empty()) {
+    total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                    this->_internal_signer());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::google::protobuf::Message::ClassData AudienceClaimEntry::_class_data_ = {
+    ::google::protobuf::Message::CopyWithSourceCheck,
+    AudienceClaimEntry::MergeImpl
+};
+const ::google::protobuf::Message::ClassData*AudienceClaimEntry::GetClassData() const { return &_class_data_; }
+
+
+void AudienceClaimEntry::MergeImpl(::google::protobuf::Message& to_msg, const ::google::protobuf::Message& from_msg) {
+  auto* const _this = static_cast<AudienceClaimEntry*>(&to_msg);
+  auto& from = static_cast<const AudienceClaimEntry&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:xion.jwk.v1.AudienceClaimEntry)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_aud_hash().empty()) {
+    _this->_internal_set_aud_hash(from._internal_aud_hash());
+  }
+  if (!from._internal_signer().empty()) {
+    _this->_internal_set_signer(from._internal_signer());
+  }
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void AudienceClaimEntry::CopyFrom(const AudienceClaimEntry& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:xion.jwk.v1.AudienceClaimEntry)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+PROTOBUF_NOINLINE bool AudienceClaimEntry::IsInitialized() const {
+  return true;
+}
+
+void AudienceClaimEntry::InternalSwap(AudienceClaimEntry* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.aud_hash_, lhs_arena,
+                                       &other->_impl_.aud_hash_, rhs_arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.signer_, lhs_arena,
+                                       &other->_impl_.signer_, rhs_arena);
+}
+
+::google::protobuf::Metadata AudienceClaimEntry::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_xion_2fjwk_2fv1_2fgenesis_2eproto_getter, &descriptor_table_xion_2fjwk_2fv1_2fgenesis_2eproto_once,
+      file_level_metadata_xion_2fjwk_2fv1_2fgenesis_2eproto[1]);
 }
 // @@protoc_insertion_point(namespace_scope)
 }  // namespace v1

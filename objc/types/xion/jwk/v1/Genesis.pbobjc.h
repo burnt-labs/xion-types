@@ -29,6 +29,7 @@
 CF_EXTERN_C_BEGIN
 
 @class Audience;
+@class AudienceClaimEntry;
 @class Params;
 
 NS_ASSUME_NONNULL_BEGIN
@@ -53,6 +54,8 @@ GPB_FINAL @interface GenesisRoot : GPBRootObject
 typedef GPB_ENUM(GenesisState_FieldNumber) {
   GenesisState_FieldNumber_Params = 1,
   GenesisState_FieldNumber_AudienceListArray = 2,
+  GenesisState_FieldNumber_AudienceClaimListArray = 3,
+  GenesisState_FieldNumber_RetiredAudienceListArray = 4,
 };
 
 /**
@@ -69,6 +72,40 @@ GPB_FINAL @interface GenesisState : GPBMessage
 @property(nonatomic, readwrite, strong, null_resettable) NSMutableArray<Audience*> *audienceListArray;
 /** The number of items in @c audienceListArray without causing the container to be created. */
 @property(nonatomic, readonly) NSUInteger audienceListArray_Count;
+
+/** List of all audience claims */
+@property(nonatomic, readwrite, strong, null_resettable) NSMutableArray<AudienceClaimEntry*> *audienceClaimListArray;
+/** The number of items in @c audienceClaimListArray without causing the container to be created. */
+@property(nonatomic, readonly) NSUInteger audienceClaimListArray_Count;
+
+/**
+ * List of audience names that were deleted or renamed. Only the module
+ * authority can claim them again.
+ **/
+@property(nonatomic, readwrite, strong, null_resettable) NSMutableArray<AudienceClaimEntry*> *retiredAudienceListArray;
+/** The number of items in @c retiredAudienceListArray without causing the container to be created. */
+@property(nonatomic, readonly) NSUInteger retiredAudienceListArray_Count;
+
+@end
+
+#pragma mark - AudienceClaimEntry
+
+typedef GPB_ENUM(AudienceClaimEntry_FieldNumber) {
+  AudienceClaimEntry_FieldNumber_AudHash = 1,
+  AudienceClaimEntry_FieldNumber_Signer = 2,
+};
+
+/**
+ * AudienceClaimEntry is an audience name hash and the account recorded for it:
+ * the claim holder for a claim, the last admin for a retired name.
+ **/
+GPB_FINAL @interface AudienceClaimEntry : GPBMessage
+
+/** SHA-256 hash of the audience name */
+@property(nonatomic, readwrite, copy, null_resettable) NSData *audHash;
+
+/** Bech32 account address */
+@property(nonatomic, readwrite, copy, null_resettable) NSString *signer;
 
 @end
 

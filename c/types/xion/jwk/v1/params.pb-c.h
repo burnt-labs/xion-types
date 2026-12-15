@@ -38,10 +38,15 @@ struct  Xion__Jwk__V1__Params
    * Gas required to deploy a new project/audience
    */
   uint64_t deployment_gas;
+  /*
+   * When false (the default), only the module authority can create audience
+   * claims.
+   */
+  protobuf_c_boolean allow_public_claims;
 };
 #define XION__JWK__V1__PARAMS__INIT \
  { PROTOBUF_C_MESSAGE_INIT (&xion__jwk__v1__params__descriptor) \
-, 0, 0 }
+, 0, 0, 0 }
 
 
 /* Xion__Jwk__V1__Params methods */

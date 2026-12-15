@@ -28,6 +28,7 @@ PROTOBUF_CONSTEXPR Params::Params(::_pbi::ConstantInitialized)
     : _impl_{
       /*decltype(_impl_.time_offset_)*/ ::uint64_t{0u},
       /*decltype(_impl_.deployment_gas_)*/ ::uint64_t{0u},
+      /*decltype(_impl_.allow_public_claims_)*/ false,
       /*decltype(_impl_._cached_size_)*/ {},
     } {}
 struct ParamsDefaultTypeInternal {
@@ -60,6 +61,7 @@ const ::uint32_t TableStruct_xion_2fjwk_2fv1_2fparams_2eproto::offsets[] PROTOBU
     ~0u,  // no sizeof(Split)
     PROTOBUF_FIELD_OFFSET(::xion::jwk::v1::Params, _impl_.time_offset_),
     PROTOBUF_FIELD_OFFSET(::xion::jwk::v1::Params, _impl_.deployment_gas_),
+    PROTOBUF_FIELD_OFFSET(::xion::jwk::v1::Params, _impl_.allow_public_claims_),
 };
 
 static const ::_pbi::MigrationSchema
@@ -72,10 +74,12 @@ static const ::_pb::Message* const file_default_instances[] = {
 };
 const char descriptor_table_protodef_xion_2fjwk_2fv1_2fparams_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
     "\n\030xion/jwk/v1/params.proto\022\013xion.jwk.v1\032"
-    "\024gogoproto/gogo.proto\"\203\001\n\006Params\0227\n\013time"
+    "\024gogoproto/gogo.proto\"\323\001\n\006Params\0227\n\013time"
     "_offset\030\001 \001(\004B\026\362\336\037\022yaml:\"time_offset\"R\nt"
     "imeOffset\022@\n\016deployment_gas\030\002 \001(\004B\031\362\336\037\025y"
-    "aml:\"deployment_gas\"R\rdeploymentGasB(Z&g"
+    "aml:\"deployment_gas\"R\rdeploymentGas\022N\n\023a"
+    "llow_public_claims\030\003 \001(\010B\036\362\336\037\032yaml:\"allo"
+    "w_public_claims\"R\021allowPublicClaimsB(Z&g"
     "ithub.com/burnt-labs/xion/x/jwk/typesb\006p"
     "roto3"
 };
@@ -87,7 +91,7 @@ static ::absl::once_flag descriptor_table_xion_2fjwk_2fv1_2fparams_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_xion_2fjwk_2fv1_2fparams_2eproto = {
     false,
     false,
-    245,
+    325,
     descriptor_table_protodef_xion_2fjwk_2fv1_2fparams_2eproto,
     "xion/jwk/v1/params.proto",
     &descriptor_table_xion_2fjwk_2fv1_2fparams_2eproto_once,
@@ -144,6 +148,7 @@ inline void Params::SharedCtor(::_pb::Arena* arena) {
   new (&_impl_) Impl_{
       decltype(_impl_.time_offset_){::uint64_t{0u}},
       decltype(_impl_.deployment_gas_){::uint64_t{0u}},
+      decltype(_impl_.allow_public_claims_){false},
       /*decltype(_impl_._cached_size_)*/ {},
   };
 }
@@ -166,8 +171,8 @@ PROTOBUF_NOINLINE void Params::Clear() {
   (void) cached_has_bits;
 
   ::memset(&_impl_.time_offset_, 0, static_cast<::size_t>(
-      reinterpret_cast<char*>(&_impl_.deployment_gas_) -
-      reinterpret_cast<char*>(&_impl_.time_offset_)) + sizeof(_impl_.deployment_gas_));
+      reinterpret_cast<char*>(&_impl_.allow_public_claims_) -
+      reinterpret_cast<char*>(&_impl_.time_offset_)) + sizeof(_impl_.allow_public_claims_));
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
 
@@ -179,26 +184,30 @@ const char* Params::_InternalParse(
 
 
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<1, 2, 0, 0, 2> Params::_table_ = {
+const ::_pbi::TcParseTable<2, 3, 0, 0, 2> Params::_table_ = {
   {
     0,  // no _has_bits_
     0, // no _extensions_
-    2, 8,  // max_field_number, fast_idx_mask
+    3, 24,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967292,  // skipmap
+    4294967288,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    2,  // num_field_entries
+    3,  // num_field_entries
     0,  // num_aux_entries
     offsetof(decltype(_table_), field_names),  // no aux_entries
     &_Params_default_instance_._instance,
     ::_pbi::TcParser::GenericFallback,  // fallback
   }, {{
-    // uint64 deployment_gas = 2 [json_name = "deploymentGas", (.gogoproto.moretags) = "yaml:\"deployment_gas\""];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(Params, _impl_.deployment_gas_), 63>(),
-     {16, 63, 0, PROTOBUF_FIELD_OFFSET(Params, _impl_.deployment_gas_)}},
+    {::_pbi::TcParser::MiniParse, {}},
     // uint64 time_offset = 1 [json_name = "timeOffset", (.gogoproto.moretags) = "yaml:\"time_offset\""];
     {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(Params, _impl_.time_offset_), 63>(),
      {8, 63, 0, PROTOBUF_FIELD_OFFSET(Params, _impl_.time_offset_)}},
+    // uint64 deployment_gas = 2 [json_name = "deploymentGas", (.gogoproto.moretags) = "yaml:\"deployment_gas\""];
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(Params, _impl_.deployment_gas_), 63>(),
+     {16, 63, 0, PROTOBUF_FIELD_OFFSET(Params, _impl_.deployment_gas_)}},
+    // bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:\"allow_public_claims\""];
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(Params, _impl_.allow_public_claims_), 63>(),
+     {24, 63, 0, PROTOBUF_FIELD_OFFSET(Params, _impl_.allow_public_claims_)}},
   }}, {{
     65535, 65535
   }}, {{
@@ -208,6 +217,9 @@ const ::_pbi::TcParseTable<1, 2, 0, 0, 2> Params::_table_ = {
     // uint64 deployment_gas = 2 [json_name = "deploymentGas", (.gogoproto.moretags) = "yaml:\"deployment_gas\""];
     {PROTOBUF_FIELD_OFFSET(Params, _impl_.deployment_gas_), 0, 0,
     (0 | ::_fl::kFcSingular | ::_fl::kUInt64)},
+    // bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:\"allow_public_claims\""];
+    {PROTOBUF_FIELD_OFFSET(Params, _impl_.allow_public_claims_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kBool)},
   }},
   // no aux_entries
   {{
@@ -233,6 +245,13 @@ const ::_pbi::TcParseTable<1, 2, 0, 0, 2> Params::_table_ = {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteUInt64ToArray(
         2, this->_internal_deployment_gas(), target);
+  }
+
+  // bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:\"allow_public_claims\""];
+  if (this->_internal_allow_public_claims() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        3, this->_internal_allow_public_claims(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -264,6 +283,11 @@ const ::_pbi::TcParseTable<1, 2, 0, 0, 2> Params::_table_ = {
         this->_internal_deployment_gas());
   }
 
+  // bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:\"allow_public_claims\""];
+  if (this->_internal_allow_public_claims() != 0) {
+    total_size += 2;
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -288,6 +312,9 @@ void Params::MergeImpl(::google::protobuf::Message& to_msg, const ::google::prot
   if (from._internal_deployment_gas() != 0) {
     _this->_internal_set_deployment_gas(from._internal_deployment_gas());
   }
+  if (from._internal_allow_public_claims() != 0) {
+    _this->_internal_set_allow_public_claims(from._internal_allow_public_claims());
+  }
   _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -306,8 +333,8 @@ void Params::InternalSwap(Params* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(Params, _impl_.deployment_gas_)
-      + sizeof(Params::_impl_.deployment_gas_)
+      PROTOBUF_FIELD_OFFSET(Params, _impl_.allow_public_claims_)
+      + sizeof(Params::_impl_.allow_public_claims_)
       - PROTOBUF_FIELD_OFFSET(Params, _impl_.time_offset_)>(
           reinterpret_cast<char*>(&_impl_.time_offset_),
           reinterpret_cast<char*>(&other->_impl_.time_offset_));

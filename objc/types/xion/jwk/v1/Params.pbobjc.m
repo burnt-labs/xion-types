@@ -66,6 +66,7 @@ static GPBFileDescription ParamsRoot_FileDescription = {
 
 @dynamic timeOffset;
 @dynamic deploymentGas;
+@dynamic allowPublicClaims;
 
 typedef struct Params__storage_ {
   uint32_t _has_storage_[1];
@@ -97,6 +98,15 @@ typedef struct Params__storage_ {
         .offset = (uint32_t)offsetof(Params__storage_, deploymentGas),
         .flags = (GPBFieldFlags)(GPBFieldOptional | GPBFieldClearHasIvarOnZero),
         .dataType = GPBDataTypeUInt64,
+      },
+      {
+        .name = "allowPublicClaims",
+        .dataTypeSpecific.clazz = Nil,
+        .number = Params_FieldNumber_AllowPublicClaims,
+        .hasIndex = 2,
+        .offset = 3,  // Stored in _has_storage_ to save space.
+        .flags = (GPBFieldFlags)(GPBFieldOptional | GPBFieldClearHasIvarOnZero),
+        .dataType = GPBDataTypeBool,
       },
     };
     GPBDescriptor *localDescriptor =

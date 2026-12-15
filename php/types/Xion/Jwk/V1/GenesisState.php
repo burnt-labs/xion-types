@@ -27,6 +27,19 @@ class GenesisState extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>repeated .xion.jwk.v1.Audience audience_list = 2 [json_name = "audienceList", (.gogoproto.nullable) = false];</code>
      */
     private $audience_list;
+    /**
+     * List of all audience claims
+     *
+     * Generated from protobuf field <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     */
+    private $audience_claim_list;
+    /**
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     *
+     * Generated from protobuf field <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     */
+    private $retired_audience_list;
 
     /**
      * Constructor.
@@ -38,6 +51,11 @@ class GenesisState extends \Google\Protobuf\Internal\Message
      *           The module parameters
      *     @type array<\Xion\Jwk\V1\Audience>|\Google\Protobuf\Internal\RepeatedField $audience_list
      *           List of all audiences
+     *     @type array<\Xion\Jwk\V1\AudienceClaimEntry>|\Google\Protobuf\Internal\RepeatedField $audience_claim_list
+     *           List of all audience claims
+     *     @type array<\Xion\Jwk\V1\AudienceClaimEntry>|\Google\Protobuf\Internal\RepeatedField $retired_audience_list
+     *           List of audience names that were deleted or renamed. Only the module
+     *           authority can claim them again.
      * }
      */
     public function __construct($data = NULL) {
@@ -103,6 +121,60 @@ class GenesisState extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Xion\Jwk\V1\Audience::class);
         $this->audience_list = $arr;
+
+        return $this;
+    }
+
+    /**
+     * List of all audience claims
+     *
+     * Generated from protobuf field <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     * @return \Google\Protobuf\Internal\RepeatedField
+     */
+    public function getAudienceClaimList()
+    {
+        return $this->audience_claim_list;
+    }
+
+    /**
+     * List of all audience claims
+     *
+     * Generated from protobuf field <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     * @param array<\Xion\Jwk\V1\AudienceClaimEntry>|\Google\Protobuf\Internal\RepeatedField $var
+     * @return $this
+     */
+    public function setAudienceClaimList($var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Xion\Jwk\V1\AudienceClaimEntry::class);
+        $this->audience_claim_list = $arr;
+
+        return $this;
+    }
+
+    /**
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     *
+     * Generated from protobuf field <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     * @return \Google\Protobuf\Internal\RepeatedField
+     */
+    public function getRetiredAudienceList()
+    {
+        return $this->retired_audience_list;
+    }
+
+    /**
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     *
+     * Generated from protobuf field <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     * @param array<\Xion\Jwk\V1\AudienceClaimEntry>|\Google\Protobuf\Internal\RepeatedField $var
+     * @return $this
+     */
+    public function setRetiredAudienceList($var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Xion\Jwk\V1\AudienceClaimEntry::class);
+        $this->retired_audience_list = $arr;
 
         return $this;
     }

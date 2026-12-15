@@ -9,7 +9,7 @@ require 'xion/jwk/v1/params_pb'
 require 'xion/jwk/v1/audience_pb'
 
 
-descriptor_data = "\n\x19xion/jwk/v1/genesis.proto\x12\x0bxion.jwk.v1\x1a\x14gogoproto/gogo.proto\x1a\x18xion/jwk/v1/params.proto\x1a\x1axion/jwk/v1/audience.proto\"\x83\x01\n\x0cGenesisState\x12\x31\n\x06params\x18\x01 \x01(\x0b\x32\x13.xion.jwk.v1.ParamsB\x04\xc8\xde\x1f\x00R\x06params\x12@\n\raudience_list\x18\x02 \x03(\x0b\x32\x15.xion.jwk.v1.AudienceB\x04\xc8\xde\x1f\x00R\x0c\x61udienceListB(Z&github.com/burnt-labs/xion/x/jwk/typesb\x06proto3"
+descriptor_data = "\n\x19xion/jwk/v1/genesis.proto\x12\x0bxion.jwk.v1\x1a\x14gogoproto/gogo.proto\x1a\x18xion/jwk/v1/params.proto\x1a\x1axion/jwk/v1/audience.proto\"\xb5\x02\n\x0cGenesisState\x12\x31\n\x06params\x18\x01 \x01(\x0b\x32\x13.xion.jwk.v1.ParamsB\x04\xc8\xde\x1f\x00R\x06params\x12@\n\raudience_list\x18\x02 \x03(\x0b\x32\x15.xion.jwk.v1.AudienceB\x04\xc8\xde\x1f\x00R\x0c\x61udienceList\x12U\n\x13\x61udience_claim_list\x18\x03 \x03(\x0b\x32\x1f.xion.jwk.v1.AudienceClaimEntryB\x04\xc8\xde\x1f\x00R\x11\x61udienceClaimList\x12Y\n\x15retired_audience_list\x18\x04 \x03(\x0b\x32\x1f.xion.jwk.v1.AudienceClaimEntryB\x04\xc8\xde\x1f\x00R\x13retiredAudienceList\"G\n\x12\x41udienceClaimEntry\x12\x19\n\x08\x61ud_hash\x18\x01 \x01(\x0cR\x07\x61udHash\x12\x16\n\x06signer\x18\x02 \x01(\tR\x06signerB(Z&github.com/burnt-labs/xion/x/jwk/typesb\x06proto3"
 
 pool = Google::Protobuf::DescriptorPool.generated_pool
 
@@ -41,6 +41,7 @@ module Xion
   module Jwk
     module V1
       GenesisState = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("xion.jwk.v1.GenesisState").msgclass
+      AudienceClaimEntry = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("xion.jwk.v1.AudienceClaimEntry").msgclass
     end
   end
 end

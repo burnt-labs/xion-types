@@ -14,7 +14,7 @@ _sym_db = _symbol_database.Default()
 from xion_types.gogoproto import gogo_pb2 as gogoproto_dot_gogo__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18xion/jwk/v1/params.proto\x12\x0bxion.jwk.v1\x1a\x14gogoproto/gogo.proto\"\x83\x01\n\x06Params\x12\x37\n\x0btime_offset\x18\x01 \x01(\x04\x42\x16\xf2\xde\x1f\x12yaml:\"time_offset\"R\ntimeOffset\x12@\n\x0e\x64\x65ployment_gas\x18\x02 \x01(\x04\x42\x19\xf2\xde\x1f\x15yaml:\"deployment_gas\"R\rdeploymentGasB(Z&github.com/burnt-labs/xion/x/jwk/typesb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18xion/jwk/v1/params.proto\x12\x0bxion.jwk.v1\x1a\x14gogoproto/gogo.proto\"\xd3\x01\n\x06Params\x12\x37\n\x0btime_offset\x18\x01 \x01(\x04\x42\x16\xf2\xde\x1f\x12yaml:\"time_offset\"R\ntimeOffset\x12@\n\x0e\x64\x65ployment_gas\x18\x02 \x01(\x04\x42\x19\xf2\xde\x1f\x15yaml:\"deployment_gas\"R\rdeploymentGas\x12N\n\x13\x61llow_public_claims\x18\x03 \x01(\x08\x42\x1e\xf2\xde\x1f\x1ayaml:\"allow_public_claims\"R\x11\x61llowPublicClaimsB(Z&github.com/burnt-labs/xion/x/jwk/typesb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -26,6 +26,8 @@ if _descriptor._USE_C_DESCRIPTORS == False:
   _globals['_PARAMS'].fields_by_name['time_offset']._serialized_options = b'\362\336\037\022yaml:\"time_offset\"'
   _globals['_PARAMS'].fields_by_name['deployment_gas']._options = None
   _globals['_PARAMS'].fields_by_name['deployment_gas']._serialized_options = b'\362\336\037\025yaml:\"deployment_gas\"'
+  _globals['_PARAMS'].fields_by_name['allow_public_claims']._options = None
+  _globals['_PARAMS'].fields_by_name['allow_public_claims']._serialized_options = b'\362\336\037\032yaml:\"allow_public_claims\"'
   _globals['_PARAMS']._serialized_start=64
-  _globals['_PARAMS']._serialized_end=195
+  _globals['_PARAMS']._serialized_end=275
 # @@protoc_insertion_point(module_scope)

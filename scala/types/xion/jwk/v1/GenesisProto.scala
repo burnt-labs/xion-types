@@ -13,15 +13,20 @@ object GenesisProto extends _root_.scalapb.GeneratedFileObject {
   )
   lazy val messagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] =
     Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]](
-      xion.jwk.v1.GenesisState
+      xion.jwk.v1.GenesisState,
+      xion.jwk.v1.AudienceClaimEntry
     )
   private lazy val ProtoBytes: _root_.scala.Array[Byte] =
       scalapb.Encoding.fromBase64(scala.collection.immutable.Seq(
   """Chl4aW9uL2p3ay92MS9nZW5lc2lzLnByb3RvEgt4aW9uLmp3ay52MRoUZ29nb3Byb3RvL2dvZ28ucHJvdG8aGHhpb24vandrL
-  3YxL3BhcmFtcy5wcm90bxoaeGlvbi9qd2svdjEvYXVkaWVuY2UucHJvdG8inwEKDEdlbmVzaXNTdGF0ZRI8CgZwYXJhbXMYASABK
+  3YxL3BhcmFtcy5wcm90bxoaeGlvbi9qd2svdjEvYXVkaWVuY2UucHJvdG8i/wIKDEdlbmVzaXNTdGF0ZRI8CgZwYXJhbXMYASABK
   AsyEy54aW9uLmp3ay52MS5QYXJhbXNCD+I/CBIGcGFyYW1zyN4fAFIGcGFyYW1zElEKDWF1ZGllbmNlX2xpc3QYAiADKAsyFS54a
-  W9uLmp3ay52MS5BdWRpZW5jZUIV4j8OEgxhdWRpZW5jZUxpc3TI3h8AUgxhdWRpZW5jZUxpc3RCKFomZ2l0aHViLmNvbS9idXJud
-  C1sYWJzL3hpb24veC9qd2svdHlwZXNiBnByb3RvMw=="""
+  W9uLmp3ay52MS5BdWRpZW5jZUIV4j8OEgxhdWRpZW5jZUxpc3TI3h8AUgxhdWRpZW5jZUxpc3QSawoTYXVkaWVuY2VfY2xhaW1fb
+  GlzdBgDIAMoCzIfLnhpb24uandrLnYxLkF1ZGllbmNlQ2xhaW1FbnRyeUIa4j8TEhFhdWRpZW5jZUNsYWltTGlzdMjeHwBSEWF1Z
+  GllbmNlQ2xhaW1MaXN0EnEKFXJldGlyZWRfYXVkaWVuY2VfbGlzdBgEIAMoCzIfLnhpb24uandrLnYxLkF1ZGllbmNlQ2xhaW1Fb
+  nRyeUIc4j8VEhNyZXRpcmVkQXVkaWVuY2VMaXN0yN4fAFITcmV0aXJlZEF1ZGllbmNlTGlzdCJiChJBdWRpZW5jZUNsYWltRW50c
+  nkSJwoIYXVkX2hhc2gYASABKAxCDOI/CRIHYXVkSGFzaFIHYXVkSGFzaBIjCgZzaWduZXIYAiABKAlCC+I/CBIGc2lnbmVyUgZza
+  WduZXJCKFomZ2l0aHViLmNvbS9idXJudC1sYWJzL3hpb24veC9qd2svdHlwZXNiBnByb3RvMw=="""
       ).mkString)
   lazy val scalaDescriptor: _root_.scalapb.descriptors.FileDescriptor = {
     val scalaProto = com.google.protobuf.descriptor.FileDescriptorProto.parseFrom(ProtoBytes)

@@ -25,15 +25,17 @@ namespace Xion.Jwk.V1 {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "Chh4aW9uL2p3ay92MS9wYXJhbXMucHJvdG8SC3hpb24uandrLnYxGhRnb2dv",
-            "cHJvdG8vZ29nby5wcm90byKDAQoGUGFyYW1zEjcKC3RpbWVfb2Zmc2V0GAEg",
+            "cHJvdG8vZ29nby5wcm90byLTAQoGUGFyYW1zEjcKC3RpbWVfb2Zmc2V0GAEg",
             "ASgEQhby3h8SeWFtbDoidGltZV9vZmZzZXQiUgp0aW1lT2Zmc2V0EkAKDmRl",
             "cGxveW1lbnRfZ2FzGAIgASgEQhny3h8VeWFtbDoiZGVwbG95bWVudF9nYXMi",
-            "Ug1kZXBsb3ltZW50R2FzQihaJmdpdGh1Yi5jb20vYnVybnQtbGFicy94aW9u",
-            "L3gvandrL3R5cGVzYgZwcm90bzM="));
+            "Ug1kZXBsb3ltZW50R2FzEk4KE2FsbG93X3B1YmxpY19jbGFpbXMYAyABKAhC",
+            "HvLeHxp5YW1sOiJhbGxvd19wdWJsaWNfY2xhaW1zIlIRYWxsb3dQdWJsaWND",
+            "bGFpbXNCKFomZ2l0aHViLmNvbS9idXJudC1sYWJzL3hpb24veC9qd2svdHlw",
+            "ZXNiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Gogoproto.GogoReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Xion.Jwk.V1.Params), global::Xion.Jwk.V1.Params.Parser, new[]{ "TimeOffset", "DeploymentGas" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Xion.Jwk.V1.Params), global::Xion.Jwk.V1.Params.Parser, new[]{ "TimeOffset", "DeploymentGas", "AllowPublicClaims" }, null, null, null, null)
           }));
     }
     #endregion
@@ -79,6 +81,7 @@ namespace Xion.Jwk.V1 {
     public Params(Params other) : this() {
       timeOffset_ = other.timeOffset_;
       deploymentGas_ = other.deploymentGas_;
+      allowPublicClaims_ = other.allowPublicClaims_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -118,6 +121,22 @@ namespace Xion.Jwk.V1 {
       }
     }
 
+    /// <summary>Field number for the "allow_public_claims" field.</summary>
+    public const int AllowPublicClaimsFieldNumber = 3;
+    private bool allowPublicClaims_;
+    /// <summary>
+    /// When false (the default), only the module authority can create audience
+    /// claims.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool AllowPublicClaims {
+      get { return allowPublicClaims_; }
+      set {
+        allowPublicClaims_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -135,6 +154,7 @@ namespace Xion.Jwk.V1 {
       }
       if (TimeOffset != other.TimeOffset) return false;
       if (DeploymentGas != other.DeploymentGas) return false;
+      if (AllowPublicClaims != other.AllowPublicClaims) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -144,6 +164,7 @@ namespace Xion.Jwk.V1 {
       int hash = 1;
       if (TimeOffset != 0UL) hash ^= TimeOffset.GetHashCode();
       if (DeploymentGas != 0UL) hash ^= DeploymentGas.GetHashCode();
+      if (AllowPublicClaims != false) hash ^= AllowPublicClaims.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -170,6 +191,10 @@ namespace Xion.Jwk.V1 {
         output.WriteRawTag(16);
         output.WriteUInt64(DeploymentGas);
       }
+      if (AllowPublicClaims != false) {
+        output.WriteRawTag(24);
+        output.WriteBool(AllowPublicClaims);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -188,6 +213,10 @@ namespace Xion.Jwk.V1 {
         output.WriteRawTag(16);
         output.WriteUInt64(DeploymentGas);
       }
+      if (AllowPublicClaims != false) {
+        output.WriteRawTag(24);
+        output.WriteBool(AllowPublicClaims);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -203,6 +232,9 @@ namespace Xion.Jwk.V1 {
       }
       if (DeploymentGas != 0UL) {
         size += 1 + pb::CodedOutputStream.ComputeUInt64Size(DeploymentGas);
+      }
+      if (AllowPublicClaims != false) {
+        size += 1 + 1;
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -221,6 +253,9 @@ namespace Xion.Jwk.V1 {
       }
       if (other.DeploymentGas != 0UL) {
         DeploymentGas = other.DeploymentGas;
+      }
+      if (other.AllowPublicClaims != false) {
+        AllowPublicClaims = other.AllowPublicClaims;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -245,6 +280,10 @@ namespace Xion.Jwk.V1 {
             DeploymentGas = input.ReadUInt64();
             break;
           }
+          case 24: {
+            AllowPublicClaims = input.ReadBool();
+            break;
+          }
         }
       }
     #endif
@@ -266,6 +305,10 @@ namespace Xion.Jwk.V1 {
           }
           case 16: {
             DeploymentGas = input.ReadUInt64();
+            break;
+          }
+          case 24: {
+            AllowPublicClaims = input.ReadBool();
             break;
           }
         }

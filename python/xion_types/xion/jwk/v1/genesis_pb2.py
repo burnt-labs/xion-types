@@ -16,7 +16,7 @@ from xion_types.xion.jwk.v1 import params_pb2 as xion_dot_jwk_dot_v1_dot_params_
 from xion_types.xion.jwk.v1 import audience_pb2 as xion_dot_jwk_dot_v1_dot_audience__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x19xion/jwk/v1/genesis.proto\x12\x0bxion.jwk.v1\x1a\x14gogoproto/gogo.proto\x1a\x18xion/jwk/v1/params.proto\x1a\x1axion/jwk/v1/audience.proto\"\x83\x01\n\x0cGenesisState\x12\x31\n\x06params\x18\x01 \x01(\x0b\x32\x13.xion.jwk.v1.ParamsB\x04\xc8\xde\x1f\x00R\x06params\x12@\n\raudience_list\x18\x02 \x03(\x0b\x32\x15.xion.jwk.v1.AudienceB\x04\xc8\xde\x1f\x00R\x0c\x61udienceListB(Z&github.com/burnt-labs/xion/x/jwk/typesb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x19xion/jwk/v1/genesis.proto\x12\x0bxion.jwk.v1\x1a\x14gogoproto/gogo.proto\x1a\x18xion/jwk/v1/params.proto\x1a\x1axion/jwk/v1/audience.proto\"\xb5\x02\n\x0cGenesisState\x12\x31\n\x06params\x18\x01 \x01(\x0b\x32\x13.xion.jwk.v1.ParamsB\x04\xc8\xde\x1f\x00R\x06params\x12@\n\raudience_list\x18\x02 \x03(\x0b\x32\x15.xion.jwk.v1.AudienceB\x04\xc8\xde\x1f\x00R\x0c\x61udienceList\x12U\n\x13\x61udience_claim_list\x18\x03 \x03(\x0b\x32\x1f.xion.jwk.v1.AudienceClaimEntryB\x04\xc8\xde\x1f\x00R\x11\x61udienceClaimList\x12Y\n\x15retired_audience_list\x18\x04 \x03(\x0b\x32\x1f.xion.jwk.v1.AudienceClaimEntryB\x04\xc8\xde\x1f\x00R\x13retiredAudienceList\"G\n\x12\x41udienceClaimEntry\x12\x19\n\x08\x61ud_hash\x18\x01 \x01(\x0cR\x07\x61udHash\x12\x16\n\x06signer\x18\x02 \x01(\tR\x06signerB(Z&github.com/burnt-labs/xion/x/jwk/typesb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -28,6 +28,12 @@ if _descriptor._USE_C_DESCRIPTORS == False:
   _globals['_GENESISSTATE'].fields_by_name['params']._serialized_options = b'\310\336\037\000'
   _globals['_GENESISSTATE'].fields_by_name['audience_list']._options = None
   _globals['_GENESISSTATE'].fields_by_name['audience_list']._serialized_options = b'\310\336\037\000'
+  _globals['_GENESISSTATE'].fields_by_name['audience_claim_list']._options = None
+  _globals['_GENESISSTATE'].fields_by_name['audience_claim_list']._serialized_options = b'\310\336\037\000'
+  _globals['_GENESISSTATE'].fields_by_name['retired_audience_list']._options = None
+  _globals['_GENESISSTATE'].fields_by_name['retired_audience_list']._serialized_options = b'\310\336\037\000'
   _globals['_GENESISSTATE']._serialized_start=119
-  _globals['_GENESISSTATE']._serialized_end=250
+  _globals['_GENESISSTATE']._serialized_end=428
+  _globals['_AUDIENCECLAIMENTRY']._serialized_start=430
+  _globals['_AUDIENCECLAIMENTRY']._serialized_end=501
 # @@protoc_insertion_point(module_scope)

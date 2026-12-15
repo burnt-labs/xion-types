@@ -11,11 +11,15 @@ package xion.jwk.v1
   *   Time offset in nanoseconds for JWT validation
   * @param deploymentGas
   *   Gas required to deploy a new project/audience
+  * @param allowPublicClaims
+  *   When false (the default), only the module authority can create audience
+  *   claims.
   */
 @SerialVersionUID(0L)
 final case class Params(
     timeOffset: _root_.scala.Long = 0L,
     deploymentGas: _root_.scala.Long = 0L,
+    allowPublicClaims: _root_.scala.Boolean = false,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[Params] {
     @transient
@@ -34,6 +38,13 @@ final case class Params(
         val __value = deploymentGas
         if (__value != 0L) {
           __size += _root_.com.google.protobuf.CodedOutputStream.computeUInt64Size(2, __value)
+        }
+      };
+      
+      {
+        val __value = allowPublicClaims
+        if (__value != false) {
+          __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(3, __value)
         }
       };
       __size += unknownFields.serializedSize
@@ -61,10 +72,17 @@ final case class Params(
           _output__.writeUInt64(2, __v)
         }
       };
+      {
+        val __v = allowPublicClaims
+        if (__v != false) {
+          _output__.writeBool(3, __v)
+        }
+      };
       unknownFields.writeTo(_output__)
     }
     def withTimeOffset(__v: _root_.scala.Long): Params = copy(timeOffset = __v)
     def withDeploymentGas(__v: _root_.scala.Long): Params = copy(deploymentGas = __v)
+    def withAllowPublicClaims(__v: _root_.scala.Boolean): Params = copy(allowPublicClaims = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -77,6 +95,10 @@ final case class Params(
           val __t = deploymentGas
           if (__t != 0L) __t else null
         }
+        case 3 => {
+          val __t = allowPublicClaims
+          if (__t != false) __t else null
+        }
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -84,6 +106,7 @@ final case class Params(
       (__field.number: @_root_.scala.unchecked) match {
         case 1 => _root_.scalapb.descriptors.PLong(timeOffset)
         case 2 => _root_.scalapb.descriptors.PLong(deploymentGas)
+        case 3 => _root_.scalapb.descriptors.PBoolean(allowPublicClaims)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -96,6 +119,7 @@ object Params extends scalapb.GeneratedMessageCompanion[xion.jwk.v1.Params] {
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): xion.jwk.v1.Params = {
     var __timeOffset: _root_.scala.Long = 0L
     var __deploymentGas: _root_.scala.Long = 0L
+    var __allowPublicClaims: _root_.scala.Boolean = false
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -106,6 +130,8 @@ object Params extends scalapb.GeneratedMessageCompanion[xion.jwk.v1.Params] {
           __timeOffset = _input__.readUInt64()
         case 16 =>
           __deploymentGas = _input__.readUInt64()
+        case 24 =>
+          __allowPublicClaims = _input__.readBool()
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -116,6 +142,7 @@ object Params extends scalapb.GeneratedMessageCompanion[xion.jwk.v1.Params] {
     xion.jwk.v1.Params(
         timeOffset = __timeOffset,
         deploymentGas = __deploymentGas,
+        allowPublicClaims = __allowPublicClaims,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -124,7 +151,8 @@ object Params extends scalapb.GeneratedMessageCompanion[xion.jwk.v1.Params] {
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
       xion.jwk.v1.Params(
         timeOffset = __fieldsMap.get(scalaDescriptor.findFieldByNumber(1).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
-        deploymentGas = __fieldsMap.get(scalaDescriptor.findFieldByNumber(2).get).map(_.as[_root_.scala.Long]).getOrElse(0L)
+        deploymentGas = __fieldsMap.get(scalaDescriptor.findFieldByNumber(2).get).map(_.as[_root_.scala.Long]).getOrElse(0L),
+        allowPublicClaims = __fieldsMap.get(scalaDescriptor.findFieldByNumber(3).get).map(_.as[_root_.scala.Boolean]).getOrElse(false)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -135,20 +163,25 @@ object Params extends scalapb.GeneratedMessageCompanion[xion.jwk.v1.Params] {
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
   lazy val defaultInstance = xion.jwk.v1.Params(
     timeOffset = 0L,
-    deploymentGas = 0L
+    deploymentGas = 0L,
+    allowPublicClaims = false
   )
   implicit class ParamsLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, xion.jwk.v1.Params]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, xion.jwk.v1.Params](_l) {
     def timeOffset: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.timeOffset)((c_, f_) => c_.copy(timeOffset = f_))
     def deploymentGas: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Long] = field(_.deploymentGas)((c_, f_) => c_.copy(deploymentGas = f_))
+    def allowPublicClaims: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.allowPublicClaims)((c_, f_) => c_.copy(allowPublicClaims = f_))
   }
   final val TIME_OFFSET_FIELD_NUMBER = 1
   final val DEPLOYMENT_GAS_FIELD_NUMBER = 2
+  final val ALLOW_PUBLIC_CLAIMS_FIELD_NUMBER = 3
   def of(
     timeOffset: _root_.scala.Long,
-    deploymentGas: _root_.scala.Long
+    deploymentGas: _root_.scala.Long,
+    allowPublicClaims: _root_.scala.Boolean
   ): _root_.xion.jwk.v1.Params = _root_.xion.jwk.v1.Params(
     timeOffset,
-    deploymentGas
+    deploymentGas,
+    allowPublicClaims
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[xion.jwk.v1.Params])
 }

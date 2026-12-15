@@ -50,6 +50,7 @@ GPB_FINAL @interface ParamsRoot : GPBRootObject
 typedef GPB_ENUM(Params_FieldNumber) {
   Params_FieldNumber_TimeOffset = 1,
   Params_FieldNumber_DeploymentGas = 2,
+  Params_FieldNumber_AllowPublicClaims = 3,
 };
 
 /**
@@ -62,6 +63,12 @@ GPB_FINAL @interface Params : GPBMessage
 
 /** Gas required to deploy a new project/audience */
 @property(nonatomic, readwrite) uint64_t deploymentGas;
+
+/**
+ * When false (the default), only the module authority can create audience
+ * claims.
+ **/
+@property(nonatomic, readwrite) BOOL allowPublicClaims;
 
 @end
 

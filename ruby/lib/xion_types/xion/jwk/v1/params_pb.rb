@@ -7,7 +7,7 @@ require 'google/protobuf'
 require 'gogoproto/gogo_pb'
 
 
-descriptor_data = "\n\x18xion/jwk/v1/params.proto\x12\x0bxion.jwk.v1\x1a\x14gogoproto/gogo.proto\"\x83\x01\n\x06Params\x12\x37\n\x0btime_offset\x18\x01 \x01(\x04\x42\x16\xf2\xde\x1f\x12yaml:\"time_offset\"R\ntimeOffset\x12@\n\x0e\x64\x65ployment_gas\x18\x02 \x01(\x04\x42\x19\xf2\xde\x1f\x15yaml:\"deployment_gas\"R\rdeploymentGasB(Z&github.com/burnt-labs/xion/x/jwk/typesb\x06proto3"
+descriptor_data = "\n\x18xion/jwk/v1/params.proto\x12\x0bxion.jwk.v1\x1a\x14gogoproto/gogo.proto\"\xd3\x01\n\x06Params\x12\x37\n\x0btime_offset\x18\x01 \x01(\x04\x42\x16\xf2\xde\x1f\x12yaml:\"time_offset\"R\ntimeOffset\x12@\n\x0e\x64\x65ployment_gas\x18\x02 \x01(\x04\x42\x19\xf2\xde\x1f\x15yaml:\"deployment_gas\"R\rdeploymentGas\x12N\n\x13\x61llow_public_claims\x18\x03 \x01(\x08\x42\x1e\xf2\xde\x1f\x1ayaml:\"allow_public_claims\"R\x11\x61llowPublicClaimsB(Z&github.com/burnt-labs/xion/x/jwk/typesb\x06proto3"
 
 pool = Google::Protobuf::DescriptorPool.generated_pool
 

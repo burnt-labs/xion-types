@@ -2006,6 +2006,7 @@
     - [Params](#xion-jwk-v1-Params)
   
 - [xion/jwk/v1/genesis.proto](#xion_jwk_v1_genesis-proto)
+    - [AudienceClaimEntry](#xion-jwk-v1-AudienceClaimEntry)
     - [GenesisState](#xion-jwk-v1-GenesisState)
   
 - [xion/jwk/v1/query.proto](#xion_jwk_v1_query-proto)
@@ -28456,6 +28457,7 @@ Params defines the parameters for the module.
 | ----- | ---- | ----- | ----------- |
 | time_offset | [uint64](#uint64) |  | Time offset in nanoseconds for JWT validation |
 | deployment_gas | [uint64](#uint64) |  | Gas required to deploy a new project/audience |
+| allow_public_claims | [bool](#bool) |  | When false (the default), only the module authority can create audience claims. |
 
 
 
@@ -28478,6 +28480,23 @@ Params defines the parameters for the module.
 
 
 
+<a name="xion-jwk-v1-AudienceClaimEntry"></a>
+
+### AudienceClaimEntry
+AudienceClaimEntry is an audience name hash and the account recorded for it:
+the claim holder for a claim, the last admin for a retired name.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| aud_hash | [bytes](#bytes) |  | SHA-256 hash of the audience name |
+| signer | [string](#string) |  | Bech32 account address |
+
+
+
+
+
+
 <a name="xion-jwk-v1-GenesisState"></a>
 
 ### GenesisState
@@ -28488,6 +28507,8 @@ GenesisState defines the jwk module&#39;s genesis state.
 | ----- | ---- | ----- | ----------- |
 | params | [Params](#xion-jwk-v1-Params) |  | The module parameters |
 | audience_list | [Audience](#xion-jwk-v1-Audience) | repeated | List of all audiences |
+| audience_claim_list | [AudienceClaimEntry](#xion-jwk-v1-AudienceClaimEntry) | repeated | List of all audience claims |
+| retired_audience_list | [AudienceClaimEntry](#xion-jwk-v1-AudienceClaimEntry) | repeated | List of audience names that were deleted or renamed. Only the module authority can claim them again. |
 
 
 
