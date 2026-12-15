@@ -11,11 +11,18 @@ package xion.jwk.v1
   *   The module parameters
   * @param audienceList
   *   List of all audiences
+  * @param audienceClaimList
+  *   List of all audience claims
+  * @param retiredAudienceList
+  *   List of audience names that were deleted or renamed. Only the module
+  *   authority can claim them again.
   */
 @SerialVersionUID(0L)
 final case class GenesisState(
     params: _root_.scala.Option[xion.jwk.v1.Params] = _root_.scala.None,
     audienceList: _root_.scala.Seq[xion.jwk.v1.Audience] = _root_.scala.Seq.empty,
+    audienceClaimList: _root_.scala.Seq[xion.jwk.v1.AudienceClaimEntry] = _root_.scala.Seq.empty,
+    retiredAudienceList: _root_.scala.Seq[xion.jwk.v1.AudienceClaimEntry] = _root_.scala.Seq.empty,
     unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[GenesisState] {
     @transient
@@ -27,6 +34,14 @@ final case class GenesisState(
         __size += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       };
       audienceList.foreach { __item =>
+        val __value = __item
+        __size += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      }
+      audienceClaimList.foreach { __item =>
+        val __value = __item
+        __size += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
+      }
+      retiredAudienceList.foreach { __item =>
         val __value = __item
         __size += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
       }
@@ -55,6 +70,18 @@ final case class GenesisState(
         _output__.writeUInt32NoTag(__m.serializedSize)
         __m.writeTo(_output__)
       };
+      audienceClaimList.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(3, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
+      retiredAudienceList.foreach { __v =>
+        val __m = __v
+        _output__.writeTag(4, 2)
+        _output__.writeUInt32NoTag(__m.serializedSize)
+        __m.writeTo(_output__)
+      };
       unknownFields.writeTo(_output__)
     }
     def getParams: xion.jwk.v1.Params = params.getOrElse(xion.jwk.v1.Params.defaultInstance)
@@ -64,12 +91,22 @@ final case class GenesisState(
     def addAudienceList(__vs: xion.jwk.v1.Audience *): GenesisState = addAllAudienceList(__vs)
     def addAllAudienceList(__vs: Iterable[xion.jwk.v1.Audience]): GenesisState = copy(audienceList = audienceList ++ __vs)
     def withAudienceList(__v: _root_.scala.Seq[xion.jwk.v1.Audience]): GenesisState = copy(audienceList = __v)
+    def clearAudienceClaimList = copy(audienceClaimList = _root_.scala.Seq.empty)
+    def addAudienceClaimList(__vs: xion.jwk.v1.AudienceClaimEntry *): GenesisState = addAllAudienceClaimList(__vs)
+    def addAllAudienceClaimList(__vs: Iterable[xion.jwk.v1.AudienceClaimEntry]): GenesisState = copy(audienceClaimList = audienceClaimList ++ __vs)
+    def withAudienceClaimList(__v: _root_.scala.Seq[xion.jwk.v1.AudienceClaimEntry]): GenesisState = copy(audienceClaimList = __v)
+    def clearRetiredAudienceList = copy(retiredAudienceList = _root_.scala.Seq.empty)
+    def addRetiredAudienceList(__vs: xion.jwk.v1.AudienceClaimEntry *): GenesisState = addAllRetiredAudienceList(__vs)
+    def addAllRetiredAudienceList(__vs: Iterable[xion.jwk.v1.AudienceClaimEntry]): GenesisState = copy(retiredAudienceList = retiredAudienceList ++ __vs)
+    def withRetiredAudienceList(__v: _root_.scala.Seq[xion.jwk.v1.AudienceClaimEntry]): GenesisState = copy(retiredAudienceList = __v)
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
       (__fieldNumber: @_root_.scala.unchecked) match {
         case 1 => params.orNull
         case 2 => audienceList
+        case 3 => audienceClaimList
+        case 4 => retiredAudienceList
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -77,6 +114,8 @@ final case class GenesisState(
       (__field.number: @_root_.scala.unchecked) match {
         case 1 => params.map(_.toPMessage).getOrElse(_root_.scalapb.descriptors.PEmpty)
         case 2 => _root_.scalapb.descriptors.PRepeated(audienceList.iterator.map(_.toPMessage).toVector)
+        case 3 => _root_.scalapb.descriptors.PRepeated(audienceClaimList.iterator.map(_.toPMessage).toVector)
+        case 4 => _root_.scalapb.descriptors.PRepeated(retiredAudienceList.iterator.map(_.toPMessage).toVector)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -89,6 +128,8 @@ object GenesisState extends scalapb.GeneratedMessageCompanion[xion.jwk.v1.Genesi
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): xion.jwk.v1.GenesisState = {
     var __params: _root_.scala.Option[xion.jwk.v1.Params] = _root_.scala.None
     val __audienceList: _root_.scala.collection.immutable.VectorBuilder[xion.jwk.v1.Audience] = new _root_.scala.collection.immutable.VectorBuilder[xion.jwk.v1.Audience]
+    val __audienceClaimList: _root_.scala.collection.immutable.VectorBuilder[xion.jwk.v1.AudienceClaimEntry] = new _root_.scala.collection.immutable.VectorBuilder[xion.jwk.v1.AudienceClaimEntry]
+    val __retiredAudienceList: _root_.scala.collection.immutable.VectorBuilder[xion.jwk.v1.AudienceClaimEntry] = new _root_.scala.collection.immutable.VectorBuilder[xion.jwk.v1.AudienceClaimEntry]
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -99,6 +140,10 @@ object GenesisState extends scalapb.GeneratedMessageCompanion[xion.jwk.v1.Genesi
           __params = _root_.scala.Option(__params.fold(_root_.scalapb.LiteParser.readMessage[xion.jwk.v1.Params](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
         case 18 =>
           __audienceList += _root_.scalapb.LiteParser.readMessage[xion.jwk.v1.Audience](_input__)
+        case 26 =>
+          __audienceClaimList += _root_.scalapb.LiteParser.readMessage[xion.jwk.v1.AudienceClaimEntry](_input__)
+        case 34 =>
+          __retiredAudienceList += _root_.scalapb.LiteParser.readMessage[xion.jwk.v1.AudienceClaimEntry](_input__)
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -109,6 +154,8 @@ object GenesisState extends scalapb.GeneratedMessageCompanion[xion.jwk.v1.Genesi
     xion.jwk.v1.GenesisState(
         params = __params,
         audienceList = __audienceList.result(),
+        audienceClaimList = __audienceClaimList.result(),
+        retiredAudienceList = __retiredAudienceList.result(),
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -117,7 +164,9 @@ object GenesisState extends scalapb.GeneratedMessageCompanion[xion.jwk.v1.Genesi
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
       xion.jwk.v1.GenesisState(
         params = __fieldsMap.get(scalaDescriptor.findFieldByNumber(1).get).flatMap(_.as[_root_.scala.Option[xion.jwk.v1.Params]]),
-        audienceList = __fieldsMap.get(scalaDescriptor.findFieldByNumber(2).get).map(_.as[_root_.scala.Seq[xion.jwk.v1.Audience]]).getOrElse(_root_.scala.Seq.empty)
+        audienceList = __fieldsMap.get(scalaDescriptor.findFieldByNumber(2).get).map(_.as[_root_.scala.Seq[xion.jwk.v1.Audience]]).getOrElse(_root_.scala.Seq.empty),
+        audienceClaimList = __fieldsMap.get(scalaDescriptor.findFieldByNumber(3).get).map(_.as[_root_.scala.Seq[xion.jwk.v1.AudienceClaimEntry]]).getOrElse(_root_.scala.Seq.empty),
+        retiredAudienceList = __fieldsMap.get(scalaDescriptor.findFieldByNumber(4).get).map(_.as[_root_.scala.Seq[xion.jwk.v1.AudienceClaimEntry]]).getOrElse(_root_.scala.Seq.empty)
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -128,6 +177,8 @@ object GenesisState extends scalapb.GeneratedMessageCompanion[xion.jwk.v1.Genesi
     (__number: @_root_.scala.unchecked) match {
       case 1 => __out = xion.jwk.v1.Params
       case 2 => __out = xion.jwk.v1.Audience
+      case 3 => __out = xion.jwk.v1.AudienceClaimEntry
+      case 4 => __out = xion.jwk.v1.AudienceClaimEntry
     }
     __out
   }
@@ -135,21 +186,31 @@ object GenesisState extends scalapb.GeneratedMessageCompanion[xion.jwk.v1.Genesi
   def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
   lazy val defaultInstance = xion.jwk.v1.GenesisState(
     params = _root_.scala.None,
-    audienceList = _root_.scala.Seq.empty
+    audienceList = _root_.scala.Seq.empty,
+    audienceClaimList = _root_.scala.Seq.empty,
+    retiredAudienceList = _root_.scala.Seq.empty
   )
   implicit class GenesisStateLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, xion.jwk.v1.GenesisState]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, xion.jwk.v1.GenesisState](_l) {
     def params: _root_.scalapb.lenses.Lens[UpperPB, xion.jwk.v1.Params] = field(_.getParams)((c_, f_) => c_.copy(params = _root_.scala.Option(f_)))
     def optionalParams: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[xion.jwk.v1.Params]] = field(_.params)((c_, f_) => c_.copy(params = f_))
     def audienceList: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[xion.jwk.v1.Audience]] = field(_.audienceList)((c_, f_) => c_.copy(audienceList = f_))
+    def audienceClaimList: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[xion.jwk.v1.AudienceClaimEntry]] = field(_.audienceClaimList)((c_, f_) => c_.copy(audienceClaimList = f_))
+    def retiredAudienceList: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[xion.jwk.v1.AudienceClaimEntry]] = field(_.retiredAudienceList)((c_, f_) => c_.copy(retiredAudienceList = f_))
   }
   final val PARAMS_FIELD_NUMBER = 1
   final val AUDIENCE_LIST_FIELD_NUMBER = 2
+  final val AUDIENCE_CLAIM_LIST_FIELD_NUMBER = 3
+  final val RETIRED_AUDIENCE_LIST_FIELD_NUMBER = 4
   def of(
     params: _root_.scala.Option[xion.jwk.v1.Params],
-    audienceList: _root_.scala.Seq[xion.jwk.v1.Audience]
+    audienceList: _root_.scala.Seq[xion.jwk.v1.Audience],
+    audienceClaimList: _root_.scala.Seq[xion.jwk.v1.AudienceClaimEntry],
+    retiredAudienceList: _root_.scala.Seq[xion.jwk.v1.AudienceClaimEntry]
   ): _root_.xion.jwk.v1.GenesisState = _root_.xion.jwk.v1.GenesisState(
     params,
-    audienceList
+    audienceList,
+    audienceClaimList,
+    retiredAudienceList
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[xion.jwk.v1.GenesisState])
 }

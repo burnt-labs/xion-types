@@ -15,10 +15,12 @@ object ParamsProto extends _root_.scalapb.GeneratedFileObject {
     )
   private lazy val ProtoBytes: _root_.scala.Array[Byte] =
       scalapb.Encoding.fromBase64(scala.collection.immutable.Seq(
-  """Chh4aW9uL2p3ay92MS9wYXJhbXMucHJvdG8SC3hpb24uandrLnYxGhRnb2dvcHJvdG8vZ29nby5wcm90byKkAQoGUGFyYW1zE
+  """Chh4aW9uL2p3ay92MS9wYXJhbXMucHJvdG8SC3hpb24uandrLnYxGhRnb2dvcHJvdG8vZ29nby5wcm90byKKAgoGUGFyYW1zE
   kYKC3RpbWVfb2Zmc2V0GAEgASgEQiXiPwwSCnRpbWVPZmZzZXTy3h8SeWFtbDoidGltZV9vZmZzZXQiUgp0aW1lT2Zmc2V0ElIKD
   mRlcGxveW1lbnRfZ2FzGAIgASgEQiviPw8SDWRlcGxveW1lbnRHYXPy3h8VeWFtbDoiZGVwbG95bWVudF9nYXMiUg1kZXBsb3ltZ
-  W50R2FzQihaJmdpdGh1Yi5jb20vYnVybnQtbGFicy94aW9uL3gvandrL3R5cGVzYgZwcm90bzM="""
+  W50R2FzEmQKE2FsbG93X3B1YmxpY19jbGFpbXMYAyABKAhCNOI/ExIRYWxsb3dQdWJsaWNDbGFpbXPy3h8aeWFtbDoiYWxsb3dfc
+  HVibGljX2NsYWltcyJSEWFsbG93UHVibGljQ2xhaW1zQihaJmdpdGh1Yi5jb20vYnVybnQtbGFicy94aW9uL3gvandrL3R5cGVzY
+  gZwcm90bzM="""
       ).mkString)
   lazy val scalaDescriptor: _root_.scalapb.descriptors.FileDescriptor = {
     val scalaProto = com.google.protobuf.descriptor.FileDescriptorProto.parseFrom(ProtoBytes)

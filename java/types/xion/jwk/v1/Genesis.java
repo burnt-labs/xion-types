@@ -88,6 +88,99 @@ public final class Genesis {
      */
     xion.jwk.v1.AudienceOuterClass.AudienceOrBuilder getAudienceListOrBuilder(
         int index);
+
+    /**
+     * <pre>
+     * List of all audience claims
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     */
+    java.util.List<xion.jwk.v1.Genesis.AudienceClaimEntry> 
+        getAudienceClaimListList();
+    /**
+     * <pre>
+     * List of all audience claims
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     */
+    xion.jwk.v1.Genesis.AudienceClaimEntry getAudienceClaimList(int index);
+    /**
+     * <pre>
+     * List of all audience claims
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     */
+    int getAudienceClaimListCount();
+    /**
+     * <pre>
+     * List of all audience claims
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     */
+    java.util.List<? extends xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder> 
+        getAudienceClaimListOrBuilderList();
+    /**
+     * <pre>
+     * List of all audience claims
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     */
+    xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder getAudienceClaimListOrBuilder(
+        int index);
+
+    /**
+     * <pre>
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     */
+    java.util.List<xion.jwk.v1.Genesis.AudienceClaimEntry> 
+        getRetiredAudienceListList();
+    /**
+     * <pre>
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     */
+    xion.jwk.v1.Genesis.AudienceClaimEntry getRetiredAudienceList(int index);
+    /**
+     * <pre>
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     */
+    int getRetiredAudienceListCount();
+    /**
+     * <pre>
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     */
+    java.util.List<? extends xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder> 
+        getRetiredAudienceListOrBuilderList();
+    /**
+     * <pre>
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     */
+    xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder getRetiredAudienceListOrBuilder(
+        int index);
   }
   /**
    * <pre>
@@ -107,6 +200,8 @@ public final class Genesis {
     }
     private GenesisState() {
       audienceList_ = java.util.Collections.emptyList();
+      audienceClaimList_ = java.util.Collections.emptyList();
+      retiredAudienceList_ = java.util.Collections.emptyList();
     }
 
     @java.lang.Override
@@ -229,6 +324,133 @@ public final class Genesis {
       return audienceList_.get(index);
     }
 
+    public static final int AUDIENCE_CLAIM_LIST_FIELD_NUMBER = 3;
+    @SuppressWarnings("serial")
+    private java.util.List<xion.jwk.v1.Genesis.AudienceClaimEntry> audienceClaimList_;
+    /**
+     * <pre>
+     * List of all audience claims
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     */
+    @java.lang.Override
+    public java.util.List<xion.jwk.v1.Genesis.AudienceClaimEntry> getAudienceClaimListList() {
+      return audienceClaimList_;
+    }
+    /**
+     * <pre>
+     * List of all audience claims
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder> 
+        getAudienceClaimListOrBuilderList() {
+      return audienceClaimList_;
+    }
+    /**
+     * <pre>
+     * List of all audience claims
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     */
+    @java.lang.Override
+    public int getAudienceClaimListCount() {
+      return audienceClaimList_.size();
+    }
+    /**
+     * <pre>
+     * List of all audience claims
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     */
+    @java.lang.Override
+    public xion.jwk.v1.Genesis.AudienceClaimEntry getAudienceClaimList(int index) {
+      return audienceClaimList_.get(index);
+    }
+    /**
+     * <pre>
+     * List of all audience claims
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+     */
+    @java.lang.Override
+    public xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder getAudienceClaimListOrBuilder(
+        int index) {
+      return audienceClaimList_.get(index);
+    }
+
+    public static final int RETIRED_AUDIENCE_LIST_FIELD_NUMBER = 4;
+    @SuppressWarnings("serial")
+    private java.util.List<xion.jwk.v1.Genesis.AudienceClaimEntry> retiredAudienceList_;
+    /**
+     * <pre>
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     */
+    @java.lang.Override
+    public java.util.List<xion.jwk.v1.Genesis.AudienceClaimEntry> getRetiredAudienceListList() {
+      return retiredAudienceList_;
+    }
+    /**
+     * <pre>
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder> 
+        getRetiredAudienceListOrBuilderList() {
+      return retiredAudienceList_;
+    }
+    /**
+     * <pre>
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     */
+    @java.lang.Override
+    public int getRetiredAudienceListCount() {
+      return retiredAudienceList_.size();
+    }
+    /**
+     * <pre>
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     */
+    @java.lang.Override
+    public xion.jwk.v1.Genesis.AudienceClaimEntry getRetiredAudienceList(int index) {
+      return retiredAudienceList_.get(index);
+    }
+    /**
+     * <pre>
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * </pre>
+     *
+     * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+     */
+    @java.lang.Override
+    public xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder getRetiredAudienceListOrBuilder(
+        int index) {
+      return retiredAudienceList_.get(index);
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -249,6 +471,12 @@ public final class Genesis {
       for (int i = 0; i < audienceList_.size(); i++) {
         output.writeMessage(2, audienceList_.get(i));
       }
+      for (int i = 0; i < audienceClaimList_.size(); i++) {
+        output.writeMessage(3, audienceClaimList_.get(i));
+      }
+      for (int i = 0; i < retiredAudienceList_.size(); i++) {
+        output.writeMessage(4, retiredAudienceList_.get(i));
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -265,6 +493,14 @@ public final class Genesis {
       for (int i = 0; i < audienceList_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, audienceList_.get(i));
+      }
+      for (int i = 0; i < audienceClaimList_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, audienceClaimList_.get(i));
+      }
+      for (int i = 0; i < retiredAudienceList_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, retiredAudienceList_.get(i));
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -288,6 +524,10 @@ public final class Genesis {
       }
       if (!getAudienceListList()
           .equals(other.getAudienceListList())) return false;
+      if (!getAudienceClaimListList()
+          .equals(other.getAudienceClaimListList())) return false;
+      if (!getRetiredAudienceListList()
+          .equals(other.getRetiredAudienceListList())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -306,6 +546,14 @@ public final class Genesis {
       if (getAudienceListCount() > 0) {
         hash = (37 * hash) + AUDIENCE_LIST_FIELD_NUMBER;
         hash = (53 * hash) + getAudienceListList().hashCode();
+      }
+      if (getAudienceClaimListCount() > 0) {
+        hash = (37 * hash) + AUDIENCE_CLAIM_LIST_FIELD_NUMBER;
+        hash = (53 * hash) + getAudienceClaimListList().hashCode();
+      }
+      if (getRetiredAudienceListCount() > 0) {
+        hash = (37 * hash) + RETIRED_AUDIENCE_LIST_FIELD_NUMBER;
+        hash = (53 * hash) + getRetiredAudienceListList().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -443,6 +691,8 @@ public final class Genesis {
                 .alwaysUseFieldBuilders) {
           getParamsFieldBuilder();
           getAudienceListFieldBuilder();
+          getAudienceClaimListFieldBuilder();
+          getRetiredAudienceListFieldBuilder();
         }
       }
       @java.lang.Override
@@ -461,6 +711,20 @@ public final class Genesis {
           audienceListBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000002);
+        if (audienceClaimListBuilder_ == null) {
+          audienceClaimList_ = java.util.Collections.emptyList();
+        } else {
+          audienceClaimList_ = null;
+          audienceClaimListBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        if (retiredAudienceListBuilder_ == null) {
+          retiredAudienceList_ = java.util.Collections.emptyList();
+        } else {
+          retiredAudienceList_ = null;
+          retiredAudienceListBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -502,6 +766,24 @@ public final class Genesis {
           result.audienceList_ = audienceList_;
         } else {
           result.audienceList_ = audienceListBuilder_.build();
+        }
+        if (audienceClaimListBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) != 0)) {
+            audienceClaimList_ = java.util.Collections.unmodifiableList(audienceClaimList_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.audienceClaimList_ = audienceClaimList_;
+        } else {
+          result.audienceClaimList_ = audienceClaimListBuilder_.build();
+        }
+        if (retiredAudienceListBuilder_ == null) {
+          if (((bitField0_ & 0x00000008) != 0)) {
+            retiredAudienceList_ = java.util.Collections.unmodifiableList(retiredAudienceList_);
+            bitField0_ = (bitField0_ & ~0x00000008);
+          }
+          result.retiredAudienceList_ = retiredAudienceList_;
+        } else {
+          result.retiredAudienceList_ = retiredAudienceListBuilder_.build();
         }
       }
 
@@ -590,6 +872,58 @@ public final class Genesis {
             }
           }
         }
+        if (audienceClaimListBuilder_ == null) {
+          if (!other.audienceClaimList_.isEmpty()) {
+            if (audienceClaimList_.isEmpty()) {
+              audienceClaimList_ = other.audienceClaimList_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureAudienceClaimListIsMutable();
+              audienceClaimList_.addAll(other.audienceClaimList_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.audienceClaimList_.isEmpty()) {
+            if (audienceClaimListBuilder_.isEmpty()) {
+              audienceClaimListBuilder_.dispose();
+              audienceClaimListBuilder_ = null;
+              audienceClaimList_ = other.audienceClaimList_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              audienceClaimListBuilder_ = 
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getAudienceClaimListFieldBuilder() : null;
+            } else {
+              audienceClaimListBuilder_.addAllMessages(other.audienceClaimList_);
+            }
+          }
+        }
+        if (retiredAudienceListBuilder_ == null) {
+          if (!other.retiredAudienceList_.isEmpty()) {
+            if (retiredAudienceList_.isEmpty()) {
+              retiredAudienceList_ = other.retiredAudienceList_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+            } else {
+              ensureRetiredAudienceListIsMutable();
+              retiredAudienceList_.addAll(other.retiredAudienceList_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.retiredAudienceList_.isEmpty()) {
+            if (retiredAudienceListBuilder_.isEmpty()) {
+              retiredAudienceListBuilder_.dispose();
+              retiredAudienceListBuilder_ = null;
+              retiredAudienceList_ = other.retiredAudienceList_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+              retiredAudienceListBuilder_ = 
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getRetiredAudienceListFieldBuilder() : null;
+            } else {
+              retiredAudienceListBuilder_.addAllMessages(other.retiredAudienceList_);
+            }
+          }
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -636,6 +970,32 @@ public final class Genesis {
                 }
                 break;
               } // case 18
+              case 26: {
+                xion.jwk.v1.Genesis.AudienceClaimEntry m =
+                    input.readMessage(
+                        xion.jwk.v1.Genesis.AudienceClaimEntry.parser(),
+                        extensionRegistry);
+                if (audienceClaimListBuilder_ == null) {
+                  ensureAudienceClaimListIsMutable();
+                  audienceClaimList_.add(m);
+                } else {
+                  audienceClaimListBuilder_.addMessage(m);
+                }
+                break;
+              } // case 26
+              case 34: {
+                xion.jwk.v1.Genesis.AudienceClaimEntry m =
+                    input.readMessage(
+                        xion.jwk.v1.Genesis.AudienceClaimEntry.parser(),
+                        extensionRegistry);
+                if (retiredAudienceListBuilder_ == null) {
+                  ensureRetiredAudienceListIsMutable();
+                  retiredAudienceList_.add(m);
+                } else {
+                  retiredAudienceListBuilder_.addMessage(m);
+                }
+                break;
+              } // case 34
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -1121,6 +1481,648 @@ public final class Genesis {
         }
         return audienceListBuilder_;
       }
+
+      private java.util.List<xion.jwk.v1.Genesis.AudienceClaimEntry> audienceClaimList_ =
+        java.util.Collections.emptyList();
+      private void ensureAudienceClaimListIsMutable() {
+        if (!((bitField0_ & 0x00000004) != 0)) {
+          audienceClaimList_ = new java.util.ArrayList<xion.jwk.v1.Genesis.AudienceClaimEntry>(audienceClaimList_);
+          bitField0_ |= 0x00000004;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          xion.jwk.v1.Genesis.AudienceClaimEntry, xion.jwk.v1.Genesis.AudienceClaimEntry.Builder, xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder> audienceClaimListBuilder_;
+
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public java.util.List<xion.jwk.v1.Genesis.AudienceClaimEntry> getAudienceClaimListList() {
+        if (audienceClaimListBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(audienceClaimList_);
+        } else {
+          return audienceClaimListBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public int getAudienceClaimListCount() {
+        if (audienceClaimListBuilder_ == null) {
+          return audienceClaimList_.size();
+        } else {
+          return audienceClaimListBuilder_.getCount();
+        }
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public xion.jwk.v1.Genesis.AudienceClaimEntry getAudienceClaimList(int index) {
+        if (audienceClaimListBuilder_ == null) {
+          return audienceClaimList_.get(index);
+        } else {
+          return audienceClaimListBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder setAudienceClaimList(
+          int index, xion.jwk.v1.Genesis.AudienceClaimEntry value) {
+        if (audienceClaimListBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureAudienceClaimListIsMutable();
+          audienceClaimList_.set(index, value);
+          onChanged();
+        } else {
+          audienceClaimListBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder setAudienceClaimList(
+          int index, xion.jwk.v1.Genesis.AudienceClaimEntry.Builder builderForValue) {
+        if (audienceClaimListBuilder_ == null) {
+          ensureAudienceClaimListIsMutable();
+          audienceClaimList_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          audienceClaimListBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder addAudienceClaimList(xion.jwk.v1.Genesis.AudienceClaimEntry value) {
+        if (audienceClaimListBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureAudienceClaimListIsMutable();
+          audienceClaimList_.add(value);
+          onChanged();
+        } else {
+          audienceClaimListBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder addAudienceClaimList(
+          int index, xion.jwk.v1.Genesis.AudienceClaimEntry value) {
+        if (audienceClaimListBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureAudienceClaimListIsMutable();
+          audienceClaimList_.add(index, value);
+          onChanged();
+        } else {
+          audienceClaimListBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder addAudienceClaimList(
+          xion.jwk.v1.Genesis.AudienceClaimEntry.Builder builderForValue) {
+        if (audienceClaimListBuilder_ == null) {
+          ensureAudienceClaimListIsMutable();
+          audienceClaimList_.add(builderForValue.build());
+          onChanged();
+        } else {
+          audienceClaimListBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder addAudienceClaimList(
+          int index, xion.jwk.v1.Genesis.AudienceClaimEntry.Builder builderForValue) {
+        if (audienceClaimListBuilder_ == null) {
+          ensureAudienceClaimListIsMutable();
+          audienceClaimList_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          audienceClaimListBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder addAllAudienceClaimList(
+          java.lang.Iterable<? extends xion.jwk.v1.Genesis.AudienceClaimEntry> values) {
+        if (audienceClaimListBuilder_ == null) {
+          ensureAudienceClaimListIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, audienceClaimList_);
+          onChanged();
+        } else {
+          audienceClaimListBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder clearAudienceClaimList() {
+        if (audienceClaimListBuilder_ == null) {
+          audienceClaimList_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+        } else {
+          audienceClaimListBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder removeAudienceClaimList(int index) {
+        if (audienceClaimListBuilder_ == null) {
+          ensureAudienceClaimListIsMutable();
+          audienceClaimList_.remove(index);
+          onChanged();
+        } else {
+          audienceClaimListBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public xion.jwk.v1.Genesis.AudienceClaimEntry.Builder getAudienceClaimListBuilder(
+          int index) {
+        return getAudienceClaimListFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder getAudienceClaimListOrBuilder(
+          int index) {
+        if (audienceClaimListBuilder_ == null) {
+          return audienceClaimList_.get(index);  } else {
+          return audienceClaimListBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public java.util.List<? extends xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder> 
+           getAudienceClaimListOrBuilderList() {
+        if (audienceClaimListBuilder_ != null) {
+          return audienceClaimListBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(audienceClaimList_);
+        }
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public xion.jwk.v1.Genesis.AudienceClaimEntry.Builder addAudienceClaimListBuilder() {
+        return getAudienceClaimListFieldBuilder().addBuilder(
+            xion.jwk.v1.Genesis.AudienceClaimEntry.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public xion.jwk.v1.Genesis.AudienceClaimEntry.Builder addAudienceClaimListBuilder(
+          int index) {
+        return getAudienceClaimListFieldBuilder().addBuilder(
+            index, xion.jwk.v1.Genesis.AudienceClaimEntry.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * List of all audience claims
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];</code>
+       */
+      public java.util.List<xion.jwk.v1.Genesis.AudienceClaimEntry.Builder> 
+           getAudienceClaimListBuilderList() {
+        return getAudienceClaimListFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          xion.jwk.v1.Genesis.AudienceClaimEntry, xion.jwk.v1.Genesis.AudienceClaimEntry.Builder, xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder> 
+          getAudienceClaimListFieldBuilder() {
+        if (audienceClaimListBuilder_ == null) {
+          audienceClaimListBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              xion.jwk.v1.Genesis.AudienceClaimEntry, xion.jwk.v1.Genesis.AudienceClaimEntry.Builder, xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder>(
+                  audienceClaimList_,
+                  ((bitField0_ & 0x00000004) != 0),
+                  getParentForChildren(),
+                  isClean());
+          audienceClaimList_ = null;
+        }
+        return audienceClaimListBuilder_;
+      }
+
+      private java.util.List<xion.jwk.v1.Genesis.AudienceClaimEntry> retiredAudienceList_ =
+        java.util.Collections.emptyList();
+      private void ensureRetiredAudienceListIsMutable() {
+        if (!((bitField0_ & 0x00000008) != 0)) {
+          retiredAudienceList_ = new java.util.ArrayList<xion.jwk.v1.Genesis.AudienceClaimEntry>(retiredAudienceList_);
+          bitField0_ |= 0x00000008;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          xion.jwk.v1.Genesis.AudienceClaimEntry, xion.jwk.v1.Genesis.AudienceClaimEntry.Builder, xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder> retiredAudienceListBuilder_;
+
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public java.util.List<xion.jwk.v1.Genesis.AudienceClaimEntry> getRetiredAudienceListList() {
+        if (retiredAudienceListBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(retiredAudienceList_);
+        } else {
+          return retiredAudienceListBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public int getRetiredAudienceListCount() {
+        if (retiredAudienceListBuilder_ == null) {
+          return retiredAudienceList_.size();
+        } else {
+          return retiredAudienceListBuilder_.getCount();
+        }
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public xion.jwk.v1.Genesis.AudienceClaimEntry getRetiredAudienceList(int index) {
+        if (retiredAudienceListBuilder_ == null) {
+          return retiredAudienceList_.get(index);
+        } else {
+          return retiredAudienceListBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder setRetiredAudienceList(
+          int index, xion.jwk.v1.Genesis.AudienceClaimEntry value) {
+        if (retiredAudienceListBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureRetiredAudienceListIsMutable();
+          retiredAudienceList_.set(index, value);
+          onChanged();
+        } else {
+          retiredAudienceListBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder setRetiredAudienceList(
+          int index, xion.jwk.v1.Genesis.AudienceClaimEntry.Builder builderForValue) {
+        if (retiredAudienceListBuilder_ == null) {
+          ensureRetiredAudienceListIsMutable();
+          retiredAudienceList_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          retiredAudienceListBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder addRetiredAudienceList(xion.jwk.v1.Genesis.AudienceClaimEntry value) {
+        if (retiredAudienceListBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureRetiredAudienceListIsMutable();
+          retiredAudienceList_.add(value);
+          onChanged();
+        } else {
+          retiredAudienceListBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder addRetiredAudienceList(
+          int index, xion.jwk.v1.Genesis.AudienceClaimEntry value) {
+        if (retiredAudienceListBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureRetiredAudienceListIsMutable();
+          retiredAudienceList_.add(index, value);
+          onChanged();
+        } else {
+          retiredAudienceListBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder addRetiredAudienceList(
+          xion.jwk.v1.Genesis.AudienceClaimEntry.Builder builderForValue) {
+        if (retiredAudienceListBuilder_ == null) {
+          ensureRetiredAudienceListIsMutable();
+          retiredAudienceList_.add(builderForValue.build());
+          onChanged();
+        } else {
+          retiredAudienceListBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder addRetiredAudienceList(
+          int index, xion.jwk.v1.Genesis.AudienceClaimEntry.Builder builderForValue) {
+        if (retiredAudienceListBuilder_ == null) {
+          ensureRetiredAudienceListIsMutable();
+          retiredAudienceList_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          retiredAudienceListBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder addAllRetiredAudienceList(
+          java.lang.Iterable<? extends xion.jwk.v1.Genesis.AudienceClaimEntry> values) {
+        if (retiredAudienceListBuilder_ == null) {
+          ensureRetiredAudienceListIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, retiredAudienceList_);
+          onChanged();
+        } else {
+          retiredAudienceListBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder clearRetiredAudienceList() {
+        if (retiredAudienceListBuilder_ == null) {
+          retiredAudienceList_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000008);
+          onChanged();
+        } else {
+          retiredAudienceListBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public Builder removeRetiredAudienceList(int index) {
+        if (retiredAudienceListBuilder_ == null) {
+          ensureRetiredAudienceListIsMutable();
+          retiredAudienceList_.remove(index);
+          onChanged();
+        } else {
+          retiredAudienceListBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public xion.jwk.v1.Genesis.AudienceClaimEntry.Builder getRetiredAudienceListBuilder(
+          int index) {
+        return getRetiredAudienceListFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder getRetiredAudienceListOrBuilder(
+          int index) {
+        if (retiredAudienceListBuilder_ == null) {
+          return retiredAudienceList_.get(index);  } else {
+          return retiredAudienceListBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public java.util.List<? extends xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder> 
+           getRetiredAudienceListOrBuilderList() {
+        if (retiredAudienceListBuilder_ != null) {
+          return retiredAudienceListBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(retiredAudienceList_);
+        }
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public xion.jwk.v1.Genesis.AudienceClaimEntry.Builder addRetiredAudienceListBuilder() {
+        return getRetiredAudienceListFieldBuilder().addBuilder(
+            xion.jwk.v1.Genesis.AudienceClaimEntry.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public xion.jwk.v1.Genesis.AudienceClaimEntry.Builder addRetiredAudienceListBuilder(
+          int index) {
+        return getRetiredAudienceListFieldBuilder().addBuilder(
+            index, xion.jwk.v1.Genesis.AudienceClaimEntry.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * List of audience names that were deleted or renamed. Only the module
+       * authority can claim them again.
+       * </pre>
+       *
+       * <code>repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];</code>
+       */
+      public java.util.List<xion.jwk.v1.Genesis.AudienceClaimEntry.Builder> 
+           getRetiredAudienceListBuilderList() {
+        return getRetiredAudienceListFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          xion.jwk.v1.Genesis.AudienceClaimEntry, xion.jwk.v1.Genesis.AudienceClaimEntry.Builder, xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder> 
+          getRetiredAudienceListFieldBuilder() {
+        if (retiredAudienceListBuilder_ == null) {
+          retiredAudienceListBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              xion.jwk.v1.Genesis.AudienceClaimEntry, xion.jwk.v1.Genesis.AudienceClaimEntry.Builder, xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder>(
+                  retiredAudienceList_,
+                  ((bitField0_ & 0x00000008) != 0),
+                  getParentForChildren(),
+                  isClean());
+          retiredAudienceList_ = null;
+        }
+        return retiredAudienceListBuilder_;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -1185,11 +2187,707 @@ public final class Genesis {
 
   }
 
+  public interface AudienceClaimEntryOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:xion.jwk.v1.AudienceClaimEntry)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * SHA-256 hash of the audience name
+     * </pre>
+     *
+     * <code>bytes aud_hash = 1 [json_name = "audHash"];</code>
+     * @return The audHash.
+     */
+    com.google.protobuf.ByteString getAudHash();
+
+    /**
+     * <pre>
+     * Bech32 account address
+     * </pre>
+     *
+     * <code>string signer = 2 [json_name = "signer"];</code>
+     * @return The signer.
+     */
+    java.lang.String getSigner();
+    /**
+     * <pre>
+     * Bech32 account address
+     * </pre>
+     *
+     * <code>string signer = 2 [json_name = "signer"];</code>
+     * @return The bytes for signer.
+     */
+    com.google.protobuf.ByteString
+        getSignerBytes();
+  }
+  /**
+   * <pre>
+   * AudienceClaimEntry is an audience name hash and the account recorded for it:
+   * the claim holder for a claim, the last admin for a retired name.
+   * </pre>
+   *
+   * Protobuf type {@code xion.jwk.v1.AudienceClaimEntry}
+   */
+  public static final class AudienceClaimEntry extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:xion.jwk.v1.AudienceClaimEntry)
+      AudienceClaimEntryOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use AudienceClaimEntry.newBuilder() to construct.
+    private AudienceClaimEntry(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private AudienceClaimEntry() {
+      audHash_ = com.google.protobuf.ByteString.EMPTY;
+      signer_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new AudienceClaimEntry();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return xion.jwk.v1.Genesis.internal_static_xion_jwk_v1_AudienceClaimEntry_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return xion.jwk.v1.Genesis.internal_static_xion_jwk_v1_AudienceClaimEntry_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              xion.jwk.v1.Genesis.AudienceClaimEntry.class, xion.jwk.v1.Genesis.AudienceClaimEntry.Builder.class);
+    }
+
+    public static final int AUD_HASH_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString audHash_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <pre>
+     * SHA-256 hash of the audience name
+     * </pre>
+     *
+     * <code>bytes aud_hash = 1 [json_name = "audHash"];</code>
+     * @return The audHash.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getAudHash() {
+      return audHash_;
+    }
+
+    public static final int SIGNER_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object signer_ = "";
+    /**
+     * <pre>
+     * Bech32 account address
+     * </pre>
+     *
+     * <code>string signer = 2 [json_name = "signer"];</code>
+     * @return The signer.
+     */
+    @java.lang.Override
+    public java.lang.String getSigner() {
+      java.lang.Object ref = signer_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        signer_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Bech32 account address
+     * </pre>
+     *
+     * <code>string signer = 2 [json_name = "signer"];</code>
+     * @return The bytes for signer.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSignerBytes() {
+      java.lang.Object ref = signer_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        signer_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!audHash_.isEmpty()) {
+        output.writeBytes(1, audHash_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(signer_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, signer_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!audHash_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, audHash_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(signer_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, signer_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof xion.jwk.v1.Genesis.AudienceClaimEntry)) {
+        return super.equals(obj);
+      }
+      xion.jwk.v1.Genesis.AudienceClaimEntry other = (xion.jwk.v1.Genesis.AudienceClaimEntry) obj;
+
+      if (!getAudHash()
+          .equals(other.getAudHash())) return false;
+      if (!getSigner()
+          .equals(other.getSigner())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + AUD_HASH_FIELD_NUMBER;
+      hash = (53 * hash) + getAudHash().hashCode();
+      hash = (37 * hash) + SIGNER_FIELD_NUMBER;
+      hash = (53 * hash) + getSigner().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(xion.jwk.v1.Genesis.AudienceClaimEntry prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * AudienceClaimEntry is an audience name hash and the account recorded for it:
+     * the claim holder for a claim, the last admin for a retired name.
+     * </pre>
+     *
+     * Protobuf type {@code xion.jwk.v1.AudienceClaimEntry}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:xion.jwk.v1.AudienceClaimEntry)
+        xion.jwk.v1.Genesis.AudienceClaimEntryOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return xion.jwk.v1.Genesis.internal_static_xion_jwk_v1_AudienceClaimEntry_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return xion.jwk.v1.Genesis.internal_static_xion_jwk_v1_AudienceClaimEntry_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                xion.jwk.v1.Genesis.AudienceClaimEntry.class, xion.jwk.v1.Genesis.AudienceClaimEntry.Builder.class);
+      }
+
+      // Construct using xion.jwk.v1.Genesis.AudienceClaimEntry.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        audHash_ = com.google.protobuf.ByteString.EMPTY;
+        signer_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return xion.jwk.v1.Genesis.internal_static_xion_jwk_v1_AudienceClaimEntry_descriptor;
+      }
+
+      @java.lang.Override
+      public xion.jwk.v1.Genesis.AudienceClaimEntry getDefaultInstanceForType() {
+        return xion.jwk.v1.Genesis.AudienceClaimEntry.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public xion.jwk.v1.Genesis.AudienceClaimEntry build() {
+        xion.jwk.v1.Genesis.AudienceClaimEntry result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public xion.jwk.v1.Genesis.AudienceClaimEntry buildPartial() {
+        xion.jwk.v1.Genesis.AudienceClaimEntry result = new xion.jwk.v1.Genesis.AudienceClaimEntry(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(xion.jwk.v1.Genesis.AudienceClaimEntry result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.audHash_ = audHash_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.signer_ = signer_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof xion.jwk.v1.Genesis.AudienceClaimEntry) {
+          return mergeFrom((xion.jwk.v1.Genesis.AudienceClaimEntry)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(xion.jwk.v1.Genesis.AudienceClaimEntry other) {
+        if (other == xion.jwk.v1.Genesis.AudienceClaimEntry.getDefaultInstance()) return this;
+        if (other.getAudHash() != com.google.protobuf.ByteString.EMPTY) {
+          setAudHash(other.getAudHash());
+        }
+        if (!other.getSigner().isEmpty()) {
+          signer_ = other.signer_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                audHash_ = input.readBytes();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                signer_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString audHash_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * SHA-256 hash of the audience name
+       * </pre>
+       *
+       * <code>bytes aud_hash = 1 [json_name = "audHash"];</code>
+       * @return The audHash.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getAudHash() {
+        return audHash_;
+      }
+      /**
+       * <pre>
+       * SHA-256 hash of the audience name
+       * </pre>
+       *
+       * <code>bytes aud_hash = 1 [json_name = "audHash"];</code>
+       * @param value The audHash to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAudHash(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        audHash_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * SHA-256 hash of the audience name
+       * </pre>
+       *
+       * <code>bytes aud_hash = 1 [json_name = "audHash"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAudHash() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        audHash_ = getDefaultInstance().getAudHash();
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object signer_ = "";
+      /**
+       * <pre>
+       * Bech32 account address
+       * </pre>
+       *
+       * <code>string signer = 2 [json_name = "signer"];</code>
+       * @return The signer.
+       */
+      public java.lang.String getSigner() {
+        java.lang.Object ref = signer_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          signer_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Bech32 account address
+       * </pre>
+       *
+       * <code>string signer = 2 [json_name = "signer"];</code>
+       * @return The bytes for signer.
+       */
+      public com.google.protobuf.ByteString
+          getSignerBytes() {
+        java.lang.Object ref = signer_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          signer_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Bech32 account address
+       * </pre>
+       *
+       * <code>string signer = 2 [json_name = "signer"];</code>
+       * @param value The signer to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSigner(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        signer_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Bech32 account address
+       * </pre>
+       *
+       * <code>string signer = 2 [json_name = "signer"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSigner() {
+        signer_ = getDefaultInstance().getSigner();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Bech32 account address
+       * </pre>
+       *
+       * <code>string signer = 2 [json_name = "signer"];</code>
+       * @param value The bytes for signer to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSignerBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        signer_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:xion.jwk.v1.AudienceClaimEntry)
+    }
+
+    // @@protoc_insertion_point(class_scope:xion.jwk.v1.AudienceClaimEntry)
+    private static final xion.jwk.v1.Genesis.AudienceClaimEntry DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new xion.jwk.v1.Genesis.AudienceClaimEntry();
+    }
+
+    public static xion.jwk.v1.Genesis.AudienceClaimEntry getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<AudienceClaimEntry>
+        PARSER = new com.google.protobuf.AbstractParser<AudienceClaimEntry>() {
+      @java.lang.Override
+      public AudienceClaimEntry parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<AudienceClaimEntry> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<AudienceClaimEntry> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public xion.jwk.v1.Genesis.AudienceClaimEntry getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_xion_jwk_v1_GenesisState_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_xion_jwk_v1_GenesisState_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_xion_jwk_v1_AudienceClaimEntry_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_xion_jwk_v1_AudienceClaimEntry_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -1201,12 +2899,18 @@ public final class Genesis {
     java.lang.String[] descriptorData = {
       "\n\031xion/jwk/v1/genesis.proto\022\013xion.jwk.v1" +
       "\032\024gogoproto/gogo.proto\032\030xion/jwk/v1/para" +
-      "ms.proto\032\032xion/jwk/v1/audience.proto\"\203\001\n" +
+      "ms.proto\032\032xion/jwk/v1/audience.proto\"\265\002\n" +
       "\014GenesisState\0221\n\006params\030\001 \001(\0132\023.xion.jwk" +
       ".v1.ParamsB\004\310\336\037\000R\006params\022@\n\raudience_lis" +
       "t\030\002 \003(\0132\025.xion.jwk.v1.AudienceB\004\310\336\037\000R\014au" +
-      "dienceListB(Z&github.com/burnt-labs/xion" +
-      "/x/jwk/typesb\006proto3"
+      "dienceList\022U\n\023audience_claim_list\030\003 \003(\0132" +
+      "\037.xion.jwk.v1.AudienceClaimEntryB\004\310\336\037\000R\021" +
+      "audienceClaimList\022Y\n\025retired_audience_li" +
+      "st\030\004 \003(\0132\037.xion.jwk.v1.AudienceClaimEntr" +
+      "yB\004\310\336\037\000R\023retiredAudienceList\"G\n\022Audience" +
+      "ClaimEntry\022\031\n\010aud_hash\030\001 \001(\014R\007audHash\022\026\n" +
+      "\006signer\030\002 \001(\tR\006signerB(Z&github.com/burn" +
+      "t-labs/xion/x/jwk/typesb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -1220,7 +2924,13 @@ public final class Genesis {
     internal_static_xion_jwk_v1_GenesisState_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_xion_jwk_v1_GenesisState_descriptor,
-        new java.lang.String[] { "Params", "AudienceList", });
+        new java.lang.String[] { "Params", "AudienceList", "AudienceClaimList", "RetiredAudienceList", });
+    internal_static_xion_jwk_v1_AudienceClaimEntry_descriptor =
+      getDescriptor().getMessageTypes().get(1);
+    internal_static_xion_jwk_v1_AudienceClaimEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_xion_jwk_v1_AudienceClaimEntry_descriptor,
+        new java.lang.String[] { "AudHash", "Signer", });
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
     registry.add(com.google.protobuf.GoGoProtos.nullable);

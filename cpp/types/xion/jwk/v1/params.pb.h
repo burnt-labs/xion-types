@@ -207,6 +207,7 @@ class Params final :
   enum : int {
     kTimeOffsetFieldNumber = 1,
     kDeploymentGasFieldNumber = 2,
+    kAllowPublicClaimsFieldNumber = 3,
   };
   // uint64 time_offset = 1 [json_name = "timeOffset", (.gogoproto.moretags) = "yaml:\"time_offset\""];
   void clear_time_offset() ;
@@ -228,18 +229,29 @@ class Params final :
   void _internal_set_deployment_gas(::uint64_t value);
 
   public:
+  // bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:\"allow_public_claims\""];
+  void clear_allow_public_claims() ;
+  bool allow_public_claims() const;
+  void set_allow_public_claims(bool value);
+
+  private:
+  bool _internal_allow_public_claims() const;
+  void _internal_set_allow_public_claims(bool value);
+
+  public:
   // @@protoc_insertion_point(class_scope:xion.jwk.v1.Params)
  private:
   class _Internal;
 
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<1, 2, 0, 0, 2> _table_;
+  static const ::google::protobuf::internal::TcParseTable<2, 3, 0, 0, 2> _table_;
   template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
     ::uint64_t time_offset_;
     ::uint64_t deployment_gas_;
+    bool allow_public_claims_;
     mutable ::google::protobuf::internal::CachedSize _cached_size_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
@@ -305,6 +317,28 @@ inline void Params::_internal_set_deployment_gas(::uint64_t value) {
   PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
   ;
   _impl_.deployment_gas_ = value;
+}
+
+// bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:\"allow_public_claims\""];
+inline void Params::clear_allow_public_claims() {
+  _impl_.allow_public_claims_ = false;
+}
+inline bool Params::allow_public_claims() const {
+  // @@protoc_insertion_point(field_get:xion.jwk.v1.Params.allow_public_claims)
+  return _internal_allow_public_claims();
+}
+inline void Params::set_allow_public_claims(bool value) {
+  _internal_set_allow_public_claims(value);
+  // @@protoc_insertion_point(field_set:xion.jwk.v1.Params.allow_public_claims)
+}
+inline bool Params::_internal_allow_public_claims() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.allow_public_claims_;
+}
+inline void Params::_internal_set_allow_public_claims(bool value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.allow_public_claims_ = value;
 }
 
 #ifdef __GNUC__

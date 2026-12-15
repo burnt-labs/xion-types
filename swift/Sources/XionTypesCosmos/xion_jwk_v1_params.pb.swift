@@ -32,6 +32,10 @@ struct Xion_Jwk_V1_Params: Sendable {
   /// Gas required to deploy a new project/audience
   var deploymentGas: UInt64 = 0
 
+  /// When false (the default), only the module authority can create audience
+  /// claims.
+  var allowPublicClaims: Bool = false
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
@@ -46,6 +50,7 @@ extension Xion_Jwk_V1_Params: SwiftProtobuf.Message, SwiftProtobuf._MessageImple
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     1: .standard(proto: "time_offset"),
     2: .standard(proto: "deployment_gas"),
+    3: .standard(proto: "allow_public_claims"),
   ]
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -56,6 +61,7 @@ extension Xion_Jwk_V1_Params: SwiftProtobuf.Message, SwiftProtobuf._MessageImple
       switch fieldNumber {
       case 1: try { try decoder.decodeSingularUInt64Field(value: &self.timeOffset) }()
       case 2: try { try decoder.decodeSingularUInt64Field(value: &self.deploymentGas) }()
+      case 3: try { try decoder.decodeSingularBoolField(value: &self.allowPublicClaims) }()
       default: break
       }
     }
@@ -68,12 +74,16 @@ extension Xion_Jwk_V1_Params: SwiftProtobuf.Message, SwiftProtobuf._MessageImple
     if self.deploymentGas != 0 {
       try visitor.visitSingularUInt64Field(value: self.deploymentGas, fieldNumber: 2)
     }
+    if self.allowPublicClaims != false {
+      try visitor.visitSingularBoolField(value: self.allowPublicClaims, fieldNumber: 3)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
   static func ==(lhs: Xion_Jwk_V1_Params, rhs: Xion_Jwk_V1_Params) -> Bool {
     if lhs.timeOffset != rhs.timeOffset {return false}
     if lhs.deploymentGas != rhs.deploymentGas {return false}
+    if lhs.allowPublicClaims != rhs.allowPublicClaims {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }

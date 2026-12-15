@@ -80,6 +80,33 @@ public object ParamsKt {
     public fun clearDeploymentGas() {
       _builder.clearDeploymentGas()
     }
+
+    /**
+     * ```
+     * When false (the default), only the module authority can create audience
+     * claims.
+     * ```
+     *
+     * `bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:\"allow_public_claims\""];`
+     */
+    public var allowPublicClaims: kotlin.Boolean
+      @JvmName("getAllowPublicClaims")
+      get() = _builder.getAllowPublicClaims()
+      @JvmName("setAllowPublicClaims")
+      set(value) {
+        _builder.setAllowPublicClaims(value)
+      }
+    /**
+     * ```
+     * When false (the default), only the module authority can create audience
+     * claims.
+     * ```
+     *
+     * `bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:\"allow_public_claims\""];`
+     */
+    public fun clearAllowPublicClaims() {
+      _builder.clearAllowPublicClaims()
+    }
   }
 }
 @kotlin.jvm.JvmSynthetic

@@ -166,6 +166,213 @@ public object GenesisStateKt {
       _builder.clearAudienceList()
     }
 
+
+    /**
+     * An uninstantiable, behaviorless type to represent the field in
+     * generics.
+     */
+    @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
+    public class AudienceClaimListProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    /**
+     * ```
+     * List of all audience claims
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];`
+     */
+     public val audienceClaimList: com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, AudienceClaimListProxy>
+      @kotlin.jvm.JvmSynthetic
+      get() = com.google.protobuf.kotlin.DslList(
+        _builder.getAudienceClaimListList()
+      )
+    /**
+     * ```
+     * List of all audience claims
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];`
+     * @param value The audienceClaimList to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addAudienceClaimList")
+    public fun com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, AudienceClaimListProxy>.add(value: xion.jwk.v1.Genesis.AudienceClaimEntry) {
+      _builder.addAudienceClaimList(value)
+    }
+    /**
+     * ```
+     * List of all audience claims
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];`
+     * @param value The audienceClaimList to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignAudienceClaimList")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, AudienceClaimListProxy>.plusAssign(value: xion.jwk.v1.Genesis.AudienceClaimEntry) {
+      add(value)
+    }
+    /**
+     * ```
+     * List of all audience claims
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];`
+     * @param values The audienceClaimList to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addAllAudienceClaimList")
+    public fun com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, AudienceClaimListProxy>.addAll(values: kotlin.collections.Iterable<xion.jwk.v1.Genesis.AudienceClaimEntry>) {
+      _builder.addAllAudienceClaimList(values)
+    }
+    /**
+     * ```
+     * List of all audience claims
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];`
+     * @param values The audienceClaimList to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignAllAudienceClaimList")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, AudienceClaimListProxy>.plusAssign(values: kotlin.collections.Iterable<xion.jwk.v1.Genesis.AudienceClaimEntry>) {
+      addAll(values)
+    }
+    /**
+     * ```
+     * List of all audience claims
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];`
+     * @param index The index to set the value at.
+     * @param value The audienceClaimList to set.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("setAudienceClaimList")
+    public operator fun com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, AudienceClaimListProxy>.set(index: kotlin.Int, value: xion.jwk.v1.Genesis.AudienceClaimEntry) {
+      _builder.setAudienceClaimList(index, value)
+    }
+    /**
+     * ```
+     * List of all audience claims
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry audience_claim_list = 3 [json_name = "audienceClaimList", (.gogoproto.nullable) = false];`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("clearAudienceClaimList")
+    public fun com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, AudienceClaimListProxy>.clear() {
+      _builder.clearAudienceClaimList()
+    }
+
+
+    /**
+     * An uninstantiable, behaviorless type to represent the field in
+     * generics.
+     */
+    @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
+    public class RetiredAudienceListProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    /**
+     * ```
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];`
+     */
+     public val retiredAudienceList: com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, RetiredAudienceListProxy>
+      @kotlin.jvm.JvmSynthetic
+      get() = com.google.protobuf.kotlin.DslList(
+        _builder.getRetiredAudienceListList()
+      )
+    /**
+     * ```
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];`
+     * @param value The retiredAudienceList to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addRetiredAudienceList")
+    public fun com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, RetiredAudienceListProxy>.add(value: xion.jwk.v1.Genesis.AudienceClaimEntry) {
+      _builder.addRetiredAudienceList(value)
+    }
+    /**
+     * ```
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];`
+     * @param value The retiredAudienceList to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignRetiredAudienceList")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, RetiredAudienceListProxy>.plusAssign(value: xion.jwk.v1.Genesis.AudienceClaimEntry) {
+      add(value)
+    }
+    /**
+     * ```
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];`
+     * @param values The retiredAudienceList to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("addAllRetiredAudienceList")
+    public fun com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, RetiredAudienceListProxy>.addAll(values: kotlin.collections.Iterable<xion.jwk.v1.Genesis.AudienceClaimEntry>) {
+      _builder.addAllRetiredAudienceList(values)
+    }
+    /**
+     * ```
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];`
+     * @param values The retiredAudienceList to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("plusAssignAllRetiredAudienceList")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, RetiredAudienceListProxy>.plusAssign(values: kotlin.collections.Iterable<xion.jwk.v1.Genesis.AudienceClaimEntry>) {
+      addAll(values)
+    }
+    /**
+     * ```
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];`
+     * @param index The index to set the value at.
+     * @param value The retiredAudienceList to set.
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("setRetiredAudienceList")
+    public operator fun com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, RetiredAudienceListProxy>.set(index: kotlin.Int, value: xion.jwk.v1.Genesis.AudienceClaimEntry) {
+      _builder.setRetiredAudienceList(index, value)
+    }
+    /**
+     * ```
+     * List of audience names that were deleted or renamed. Only the module
+     * authority can claim them again.
+     * ```
+     *
+     * `repeated .xion.jwk.v1.AudienceClaimEntry retired_audience_list = 4 [json_name = "retiredAudienceList", (.gogoproto.nullable) = false];`
+     */
+    @kotlin.jvm.JvmSynthetic
+    @kotlin.jvm.JvmName("clearRetiredAudienceList")
+    public fun com.google.protobuf.kotlin.DslList<xion.jwk.v1.Genesis.AudienceClaimEntry, RetiredAudienceListProxy>.clear() {
+      _builder.clearRetiredAudienceList()
+    }
+
   }
 }
 @kotlin.jvm.JvmSynthetic

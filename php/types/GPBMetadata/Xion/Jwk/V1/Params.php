@@ -17,12 +17,13 @@ class Params
         \GPBMetadata\Gogoproto\Gogo::initOnce();
         $pool->internalAddGeneratedFile(
             '
-ﬂ
-xion/jwk/v1/params.protoxion.jwk.v1"É
+Ø
+xion/jwk/v1/params.protoxion.jwk.v1"”
 Params7
 time_offset (BÚﬁyaml:"time_offset"R
 timeOffset@
-deployment_gas (BÚﬁyaml:"deployment_gas"RdeploymentGasB(Z&github.com/burnt-labs/xion/x/jwk/typesbproto3'
+deployment_gas (BÚﬁyaml:"deployment_gas"RdeploymentGasN
+allow_public_claims (BÚﬁyaml:"allow_public_claims"RallowPublicClaimsB(Z&github.com/burnt-labs/xion/x/jwk/typesbproto3'
         , true);
 
         static::$is_initialized = true;

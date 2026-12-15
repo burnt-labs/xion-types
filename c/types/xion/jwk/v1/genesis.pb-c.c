@@ -52,7 +52,52 @@ void   xion__jwk__v1__genesis_state__free_unpacked
   assert(message->base.descriptor == &xion__jwk__v1__genesis_state__descriptor);
   protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
 }
-static const ProtobufCFieldDescriptor xion__jwk__v1__genesis_state__field_descriptors[2] =
+void   xion__jwk__v1__audience_claim_entry__init
+                     (Xion__Jwk__V1__AudienceClaimEntry         *message)
+{
+  static const Xion__Jwk__V1__AudienceClaimEntry init_value = XION__JWK__V1__AUDIENCE_CLAIM_ENTRY__INIT;
+  *message = init_value;
+}
+size_t xion__jwk__v1__audience_claim_entry__get_packed_size
+                     (const Xion__Jwk__V1__AudienceClaimEntry *message)
+{
+  assert(message->base.descriptor == &xion__jwk__v1__audience_claim_entry__descriptor);
+  return protobuf_c_message_get_packed_size ((const ProtobufCMessage*)(message));
+}
+size_t xion__jwk__v1__audience_claim_entry__pack
+                     (const Xion__Jwk__V1__AudienceClaimEntry *message,
+                      uint8_t       *out)
+{
+  assert(message->base.descriptor == &xion__jwk__v1__audience_claim_entry__descriptor);
+  return protobuf_c_message_pack ((const ProtobufCMessage*)message, out);
+}
+size_t xion__jwk__v1__audience_claim_entry__pack_to_buffer
+                     (const Xion__Jwk__V1__AudienceClaimEntry *message,
+                      ProtobufCBuffer *buffer)
+{
+  assert(message->base.descriptor == &xion__jwk__v1__audience_claim_entry__descriptor);
+  return protobuf_c_message_pack_to_buffer ((const ProtobufCMessage*)message, buffer);
+}
+Xion__Jwk__V1__AudienceClaimEntry *
+       xion__jwk__v1__audience_claim_entry__unpack
+                     (ProtobufCAllocator  *allocator,
+                      size_t               len,
+                      const uint8_t       *data)
+{
+  return (Xion__Jwk__V1__AudienceClaimEntry *)
+     protobuf_c_message_unpack (&xion__jwk__v1__audience_claim_entry__descriptor,
+                                allocator, len, data);
+}
+void   xion__jwk__v1__audience_claim_entry__free_unpacked
+                     (Xion__Jwk__V1__AudienceClaimEntry *message,
+                      ProtobufCAllocator *allocator)
+{
+  if(!message)
+    return;
+  assert(message->base.descriptor == &xion__jwk__v1__audience_claim_entry__descriptor);
+  protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
+}
+static const ProtobufCFieldDescriptor xion__jwk__v1__genesis_state__field_descriptors[4] =
 {
   {
     "params",
@@ -78,15 +123,41 @@ static const ProtobufCFieldDescriptor xion__jwk__v1__genesis_state__field_descri
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "audience_claim_list",
+    3,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_MESSAGE,
+    offsetof(Xion__Jwk__V1__GenesisState, n_audience_claim_list),
+    offsetof(Xion__Jwk__V1__GenesisState, audience_claim_list),
+    &xion__jwk__v1__audience_claim_entry__descriptor,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "retired_audience_list",
+    4,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_MESSAGE,
+    offsetof(Xion__Jwk__V1__GenesisState, n_retired_audience_list),
+    offsetof(Xion__Jwk__V1__GenesisState, retired_audience_list),
+    &xion__jwk__v1__audience_claim_entry__descriptor,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned xion__jwk__v1__genesis_state__field_indices_by_name[] = {
+  2,   /* field[2] = audience_claim_list */
   1,   /* field[1] = audience_list */
   0,   /* field[0] = params */
+  3,   /* field[3] = retired_audience_list */
 };
 static const ProtobufCIntRange xion__jwk__v1__genesis_state__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 2 }
+  { 0, 4 }
 };
 const ProtobufCMessageDescriptor xion__jwk__v1__genesis_state__descriptor =
 {
@@ -96,10 +167,61 @@ const ProtobufCMessageDescriptor xion__jwk__v1__genesis_state__descriptor =
   "Xion__Jwk__V1__GenesisState",
   "xion.jwk.v1",
   sizeof(Xion__Jwk__V1__GenesisState),
-  2,
+  4,
   xion__jwk__v1__genesis_state__field_descriptors,
   xion__jwk__v1__genesis_state__field_indices_by_name,
   1,  xion__jwk__v1__genesis_state__number_ranges,
   (ProtobufCMessageInit) xion__jwk__v1__genesis_state__init,
+  NULL,NULL,NULL    /* reserved[123] */
+};
+static const ProtobufCFieldDescriptor xion__jwk__v1__audience_claim_entry__field_descriptors[2] =
+{
+  {
+    "aud_hash",
+    1,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_BYTES,
+    0,   /* quantifier_offset */
+    offsetof(Xion__Jwk__V1__AudienceClaimEntry, aud_hash),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "signer",
+    2,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_STRING,
+    0,   /* quantifier_offset */
+    offsetof(Xion__Jwk__V1__AudienceClaimEntry, signer),
+    NULL,
+    &protobuf_c_empty_string,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+};
+static const unsigned xion__jwk__v1__audience_claim_entry__field_indices_by_name[] = {
+  0,   /* field[0] = aud_hash */
+  1,   /* field[1] = signer */
+};
+static const ProtobufCIntRange xion__jwk__v1__audience_claim_entry__number_ranges[1 + 1] =
+{
+  { 1, 0 },
+  { 0, 2 }
+};
+const ProtobufCMessageDescriptor xion__jwk__v1__audience_claim_entry__descriptor =
+{
+  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
+  "xion.jwk.v1.AudienceClaimEntry",
+  "AudienceClaimEntry",
+  "Xion__Jwk__V1__AudienceClaimEntry",
+  "xion.jwk.v1",
+  sizeof(Xion__Jwk__V1__AudienceClaimEntry),
+  2,
+  xion__jwk__v1__audience_claim_entry__field_descriptors,
+  xion__jwk__v1__audience_claim_entry__field_indices_by_name,
+  1,  xion__jwk__v1__audience_claim_entry__number_ranges,
+  (ProtobufCMessageInit) xion__jwk__v1__audience_claim_entry__init,
   NULL,NULL,NULL    /* reserved[123] */
 };

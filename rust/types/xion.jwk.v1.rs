@@ -40,6 +40,10 @@ pub struct Params {
     /// Gas required to deploy a new project/audience
     #[prost(uint64, tag="2")]
     pub deployment_gas: u64,
+    /// When false (the default), only the module authority can create audience
+    /// claims.
+    #[prost(bool, tag="3")]
+    pub allow_public_claims: bool,
 }
 impl ::prost::Name for Params {
 const NAME: &'static str = "Params";
@@ -55,11 +59,34 @@ pub struct GenesisState {
     /// List of all audiences
     #[prost(message, repeated, tag="2")]
     pub audience_list: ::prost::alloc::vec::Vec<Audience>,
+    /// List of all audience claims
+    #[prost(message, repeated, tag="3")]
+    pub audience_claim_list: ::prost::alloc::vec::Vec<AudienceClaimEntry>,
+    /// List of audience names that were deleted or renamed. Only the module
+    /// authority can claim them again.
+    #[prost(message, repeated, tag="4")]
+    pub retired_audience_list: ::prost::alloc::vec::Vec<AudienceClaimEntry>,
 }
 impl ::prost::Name for GenesisState {
 const NAME: &'static str = "GenesisState";
 const PACKAGE: &'static str = "xion.jwk.v1";
 fn full_name() -> ::prost::alloc::string::String { "xion.jwk.v1.GenesisState".into() }fn type_url() -> ::prost::alloc::string::String { "/xion.jwk.v1.GenesisState".into() }}
+/// AudienceClaimEntry is an audience name hash and the account recorded for it:
+/// the claim holder for a claim, the last admin for a retired name.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct AudienceClaimEntry {
+    /// SHA-256 hash of the audience name
+    #[prost(bytes="vec", tag="1")]
+    pub aud_hash: ::prost::alloc::vec::Vec<u8>,
+    /// Bech32 account address
+    #[prost(string, tag="2")]
+    pub signer: ::prost::alloc::string::String,
+}
+impl ::prost::Name for AudienceClaimEntry {
+const NAME: &'static str = "AudienceClaimEntry";
+const PACKAGE: &'static str = "xion.jwk.v1";
+fn full_name() -> ::prost::alloc::string::String { "xion.jwk.v1.AudienceClaimEntry".into() }fn type_url() -> ::prost::alloc::string::String { "/xion.jwk.v1.AudienceClaimEntry".into() }}
 /// QueryParamsRequest is request type for the Query/Params RPC method.
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]

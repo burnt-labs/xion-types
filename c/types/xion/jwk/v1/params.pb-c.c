@@ -52,7 +52,7 @@ void   xion__jwk__v1__params__free_unpacked
   assert(message->base.descriptor == &xion__jwk__v1__params__descriptor);
   protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
 }
-static const ProtobufCFieldDescriptor xion__jwk__v1__params__field_descriptors[2] =
+static const ProtobufCFieldDescriptor xion__jwk__v1__params__field_descriptors[3] =
 {
   {
     "time_offset",
@@ -78,15 +78,28 @@ static const ProtobufCFieldDescriptor xion__jwk__v1__params__field_descriptors[2
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "allow_public_claims",
+    3,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_BOOL,
+    0,   /* quantifier_offset */
+    offsetof(Xion__Jwk__V1__Params, allow_public_claims),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned xion__jwk__v1__params__field_indices_by_name[] = {
+  2,   /* field[2] = allow_public_claims */
   1,   /* field[1] = deployment_gas */
   0,   /* field[0] = time_offset */
 };
 static const ProtobufCIntRange xion__jwk__v1__params__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 2 }
+  { 0, 3 }
 };
 const ProtobufCMessageDescriptor xion__jwk__v1__params__descriptor =
 {
@@ -96,7 +109,7 @@ const ProtobufCMessageDescriptor xion__jwk__v1__params__descriptor =
   "Xion__Jwk__V1__Params",
   "xion.jwk.v1",
   sizeof(Xion__Jwk__V1__Params),
-  2,
+  3,
   xion__jwk__v1__params__field_descriptors,
   xion__jwk__v1__params__field_indices_by_name,
   1,  xion__jwk__v1__params__number_ranges,

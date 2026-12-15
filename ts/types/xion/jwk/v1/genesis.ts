@@ -21,10 +21,28 @@ export interface GenesisState {
     | undefined;
   /** List of all audiences */
   audienceList: Audience[];
+  /** List of all audience claims */
+  audienceClaimList: AudienceClaimEntry[];
+  /**
+   * List of audience names that were deleted or renamed. Only the module
+   * authority can claim them again.
+   */
+  retiredAudienceList: AudienceClaimEntry[];
+}
+
+/**
+ * AudienceClaimEntry is an audience name hash and the account recorded for it:
+ * the claim holder for a claim, the last admin for a retired name.
+ */
+export interface AudienceClaimEntry {
+  /** SHA-256 hash of the audience name */
+  audHash: Uint8Array;
+  /** Bech32 account address */
+  signer: string;
 }
 
 function createBaseGenesisState(): GenesisState {
-  return { params: undefined, audienceList: [] };
+  return { params: undefined, audienceList: [], audienceClaimList: [], retiredAudienceList: [] };
 }
 
 export const GenesisState: MessageFns<GenesisState> = {
@@ -34,6 +52,12 @@ export const GenesisState: MessageFns<GenesisState> = {
     }
     for (const v of message.audienceList) {
       Audience.encode(v!, writer.uint32(18).fork()).join();
+    }
+    for (const v of message.audienceClaimList) {
+      AudienceClaimEntry.encode(v!, writer.uint32(26).fork()).join();
+    }
+    for (const v of message.retiredAudienceList) {
+      AudienceClaimEntry.encode(v!, writer.uint32(34).fork()).join();
     }
     return writer;
   },
@@ -67,6 +91,22 @@ export const GenesisState: MessageFns<GenesisState> = {
             message.audienceList.push(Audience.decode(reader, reader.uint32()));
             continue;
           }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.audienceClaimList.push(AudienceClaimEntry.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.retiredAudienceList.push(AudienceClaimEntry.decode(reader, reader.uint32()));
+            continue;
+          }
         }
         if ((tag & 7) === 4 || tag === 0) {
           break;
@@ -87,6 +127,16 @@ export const GenesisState: MessageFns<GenesisState> = {
         : globalThis.Array.isArray(object?.audience_list)
         ? object.audience_list.map((e: any) => Audience.fromJSON(e))
         : [],
+      audienceClaimList: globalThis.Array.isArray(object?.audienceClaimList)
+        ? object.audienceClaimList.map((e: any) => AudienceClaimEntry.fromJSON(e))
+        : globalThis.Array.isArray(object?.audience_claim_list)
+        ? object.audience_claim_list.map((e: any) => AudienceClaimEntry.fromJSON(e))
+        : [],
+      retiredAudienceList: globalThis.Array.isArray(object?.retiredAudienceList)
+        ? object.retiredAudienceList.map((e: any) => AudienceClaimEntry.fromJSON(e))
+        : globalThis.Array.isArray(object?.retired_audience_list)
+        ? object.retired_audience_list.map((e: any) => AudienceClaimEntry.fromJSON(e))
+        : [],
     };
   },
 
@@ -97,6 +147,12 @@ export const GenesisState: MessageFns<GenesisState> = {
     }
     if (message.audienceList?.length) {
       obj.audienceList = message.audienceList.map((e) => Audience.toJSON(e));
+    }
+    if (message.audienceClaimList?.length) {
+      obj.audienceClaimList = message.audienceClaimList.map((e) => AudienceClaimEntry.toJSON(e));
+    }
+    if (message.retiredAudienceList?.length) {
+      obj.retiredAudienceList = message.retiredAudienceList.map((e) => AudienceClaimEntry.toJSON(e));
     }
     return obj;
   },
@@ -110,9 +166,125 @@ export const GenesisState: MessageFns<GenesisState> = {
       ? Params.fromPartial(object.params)
       : undefined;
     message.audienceList = object.audienceList?.map((e) => Audience.fromPartial(e)) || [];
+    message.audienceClaimList = object.audienceClaimList?.map((e) => AudienceClaimEntry.fromPartial(e)) || [];
+    message.retiredAudienceList = object.retiredAudienceList?.map((e) => AudienceClaimEntry.fromPartial(e)) || [];
     return message;
   },
 };
+
+function createBaseAudienceClaimEntry(): AudienceClaimEntry {
+  return { audHash: new Uint8Array(0), signer: "" };
+}
+
+export const AudienceClaimEntry: MessageFns<AudienceClaimEntry> = {
+  encode(message: AudienceClaimEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.audHash.length !== 0) {
+      writer.uint32(10).bytes(message.audHash);
+    }
+    if (message.signer !== "") {
+      writer.uint32(18).string(message.signer);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): AudienceClaimEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseAudienceClaimEntry();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.audHash = reader.bytes();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.signer = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): AudienceClaimEntry {
+    return {
+      audHash: isSet(object.audHash)
+        ? bytesFromBase64(object.audHash)
+        : isSet(object.aud_hash)
+        ? bytesFromBase64(object.aud_hash)
+        : new Uint8Array(0),
+      signer: isSet(object.signer) ? globalThis.String(object.signer) : "",
+    };
+  },
+
+  toJSON(message: AudienceClaimEntry): unknown {
+    const obj: any = {};
+    if (message.audHash.length !== 0) {
+      obj.audHash = base64FromBytes(message.audHash);
+    }
+    if (message.signer !== "") {
+      obj.signer = message.signer;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AudienceClaimEntry>, I>>(base?: I): AudienceClaimEntry {
+    return AudienceClaimEntry.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AudienceClaimEntry>, I>>(object: I): AudienceClaimEntry {
+    const message = createBaseAudienceClaimEntry();
+    message.audHash = object.audHash ?? new Uint8Array(0);
+    message.signer = object.signer ?? "";
+    return message;
+  },
+};
+
+function bytesFromBase64(b64: string): Uint8Array {
+  if ((globalThis as any).Buffer) {
+    return Uint8Array.from((globalThis as any).Buffer.from(b64, "base64"));
+  } else {
+    const bin = globalThis.atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; ++i) {
+      arr[i] = bin.charCodeAt(i);
+    }
+    return arr;
+  }
+}
+
+function base64FromBytes(arr: Uint8Array): string {
+  if ((globalThis as any).Buffer) {
+    return (globalThis as any).Buffer.from(arr).toString("base64");
+  } else {
+    const bin: string[] = [];
+    arr.forEach((byte) => {
+      bin.push(globalThis.String.fromCharCode(byte));
+    });
+    return globalThis.btoa(bin.join(""));
+  }
+}
 
 type Builtin = Date | Function | Uint8Array | string | number | boolean | bigint | undefined;
 

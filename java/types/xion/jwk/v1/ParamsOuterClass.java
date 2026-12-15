@@ -37,6 +37,17 @@ public final class ParamsOuterClass {
      * @return The deploymentGas.
      */
     long getDeploymentGas();
+
+    /**
+     * <pre>
+     * When false (the default), only the module authority can create audience
+     * claims.
+     * </pre>
+     *
+     * <code>bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:&#92;"allow_public_claims&#92;""];</code>
+     * @return The allowPublicClaims.
+     */
+    boolean getAllowPublicClaims();
   }
   /**
    * <pre>
@@ -107,6 +118,22 @@ public final class ParamsOuterClass {
       return deploymentGas_;
     }
 
+    public static final int ALLOW_PUBLIC_CLAIMS_FIELD_NUMBER = 3;
+    private boolean allowPublicClaims_ = false;
+    /**
+     * <pre>
+     * When false (the default), only the module authority can create audience
+     * claims.
+     * </pre>
+     *
+     * <code>bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:&#92;"allow_public_claims&#92;""];</code>
+     * @return The allowPublicClaims.
+     */
+    @java.lang.Override
+    public boolean getAllowPublicClaims() {
+      return allowPublicClaims_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -127,6 +154,9 @@ public final class ParamsOuterClass {
       if (deploymentGas_ != 0L) {
         output.writeUInt64(2, deploymentGas_);
       }
+      if (allowPublicClaims_ != false) {
+        output.writeBool(3, allowPublicClaims_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -143,6 +173,10 @@ public final class ParamsOuterClass {
       if (deploymentGas_ != 0L) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(2, deploymentGas_);
+      }
+      if (allowPublicClaims_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(3, allowPublicClaims_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -163,6 +197,8 @@ public final class ParamsOuterClass {
           != other.getTimeOffset()) return false;
       if (getDeploymentGas()
           != other.getDeploymentGas()) return false;
+      if (getAllowPublicClaims()
+          != other.getAllowPublicClaims()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -180,6 +216,9 @@ public final class ParamsOuterClass {
       hash = (37 * hash) + DEPLOYMENT_GAS_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getDeploymentGas());
+      hash = (37 * hash) + ALLOW_PUBLIC_CLAIMS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getAllowPublicClaims());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -317,6 +356,7 @@ public final class ParamsOuterClass {
         bitField0_ = 0;
         timeOffset_ = 0L;
         deploymentGas_ = 0L;
+        allowPublicClaims_ = false;
         return this;
       }
 
@@ -355,6 +395,9 @@ public final class ParamsOuterClass {
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
           result.deploymentGas_ = deploymentGas_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.allowPublicClaims_ = allowPublicClaims_;
         }
       }
 
@@ -408,6 +451,9 @@ public final class ParamsOuterClass {
         if (other.getDeploymentGas() != 0L) {
           setDeploymentGas(other.getDeploymentGas());
         }
+        if (other.getAllowPublicClaims() != false) {
+          setAllowPublicClaims(other.getAllowPublicClaims());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -444,6 +490,11 @@ public final class ParamsOuterClass {
                 bitField0_ |= 0x00000002;
                 break;
               } // case 16
+              case 24: {
+                allowPublicClaims_ = input.readBool();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -548,6 +599,53 @@ public final class ParamsOuterClass {
         onChanged();
         return this;
       }
+
+      private boolean allowPublicClaims_ ;
+      /**
+       * <pre>
+       * When false (the default), only the module authority can create audience
+       * claims.
+       * </pre>
+       *
+       * <code>bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:&#92;"allow_public_claims&#92;""];</code>
+       * @return The allowPublicClaims.
+       */
+      @java.lang.Override
+      public boolean getAllowPublicClaims() {
+        return allowPublicClaims_;
+      }
+      /**
+       * <pre>
+       * When false (the default), only the module authority can create audience
+       * claims.
+       * </pre>
+       *
+       * <code>bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:&#92;"allow_public_claims&#92;""];</code>
+       * @param value The allowPublicClaims to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAllowPublicClaims(boolean value) {
+
+        allowPublicClaims_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * When false (the default), only the module authority can create audience
+       * claims.
+       * </pre>
+       *
+       * <code>bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:&#92;"allow_public_claims&#92;""];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAllowPublicClaims() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        allowPublicClaims_ = false;
+        onChanged();
+        return this;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -627,10 +725,12 @@ public final class ParamsOuterClass {
   static {
     java.lang.String[] descriptorData = {
       "\n\030xion/jwk/v1/params.proto\022\013xion.jwk.v1\032" +
-      "\024gogoproto/gogo.proto\"\203\001\n\006Params\0227\n\013time" +
+      "\024gogoproto/gogo.proto\"\323\001\n\006Params\0227\n\013time" +
       "_offset\030\001 \001(\004B\026\362\336\037\022yaml:\"time_offset\"R\nt" +
       "imeOffset\022@\n\016deployment_gas\030\002 \001(\004B\031\362\336\037\025y" +
-      "aml:\"deployment_gas\"R\rdeploymentGasB(Z&g" +
+      "aml:\"deployment_gas\"R\rdeploymentGas\022N\n\023a" +
+      "llow_public_claims\030\003 \001(\010B\036\362\336\037\032yaml:\"allo" +
+      "w_public_claims\"R\021allowPublicClaimsB(Z&g" +
       "ithub.com/burnt-labs/xion/x/jwk/typesb\006p" +
       "roto3"
     };
@@ -644,7 +744,7 @@ public final class ParamsOuterClass {
     internal_static_xion_jwk_v1_Params_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_xion_jwk_v1_Params_descriptor,
-        new java.lang.String[] { "TimeOffset", "DeploymentGas", });
+        new java.lang.String[] { "TimeOffset", "DeploymentGas", "AllowPublicClaims", });
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
     registry.add(com.google.protobuf.GoGoProtos.moretags);

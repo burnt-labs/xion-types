@@ -27,6 +27,13 @@ class Params extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>uint64 deployment_gas = 2 [json_name = "deploymentGas", (.gogoproto.moretags) = "yaml:\"deployment_gas\""];</code>
      */
     protected $deployment_gas = 0;
+    /**
+     * When false (the default), only the module authority can create audience
+     * claims.
+     *
+     * Generated from protobuf field <code>bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:\"allow_public_claims\""];</code>
+     */
+    protected $allow_public_claims = false;
 
     /**
      * Constructor.
@@ -38,6 +45,9 @@ class Params extends \Google\Protobuf\Internal\Message
      *           Time offset in nanoseconds for JWT validation
      *     @type int|string $deployment_gas
      *           Gas required to deploy a new project/audience
+     *     @type bool $allow_public_claims
+     *           When false (the default), only the module authority can create audience
+     *           claims.
      * }
      */
     public function __construct($data = NULL) {
@@ -93,6 +103,34 @@ class Params extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkUint64($var);
         $this->deployment_gas = $var;
+
+        return $this;
+    }
+
+    /**
+     * When false (the default), only the module authority can create audience
+     * claims.
+     *
+     * Generated from protobuf field <code>bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:\"allow_public_claims\""];</code>
+     * @return bool
+     */
+    public function getAllowPublicClaims()
+    {
+        return $this->allow_public_claims;
+    }
+
+    /**
+     * When false (the default), only the module authority can create audience
+     * claims.
+     *
+     * Generated from protobuf field <code>bool allow_public_claims = 3 [json_name = "allowPublicClaims", (.gogoproto.moretags) = "yaml:\"allow_public_claims\""];</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setAllowPublicClaims($var)
+    {
+        GPBUtil::checkBool($var);
+        $this->allow_public_claims = $var;
 
         return $this;
     }

@@ -26,15 +26,22 @@ namespace Xion.Jwk.V1 {
           string.Concat(
             "Chl4aW9uL2p3ay92MS9nZW5lc2lzLnByb3RvEgt4aW9uLmp3ay52MRoUZ29n",
             "b3Byb3RvL2dvZ28ucHJvdG8aGHhpb24vandrL3YxL3BhcmFtcy5wcm90bxoa",
-            "eGlvbi9qd2svdjEvYXVkaWVuY2UucHJvdG8igwEKDEdlbmVzaXNTdGF0ZRIx",
+            "eGlvbi9qd2svdjEvYXVkaWVuY2UucHJvdG8itQIKDEdlbmVzaXNTdGF0ZRIx",
             "CgZwYXJhbXMYASABKAsyEy54aW9uLmp3ay52MS5QYXJhbXNCBMjeHwBSBnBh",
             "cmFtcxJACg1hdWRpZW5jZV9saXN0GAIgAygLMhUueGlvbi5qd2sudjEuQXVk",
-            "aWVuY2VCBMjeHwBSDGF1ZGllbmNlTGlzdEIoWiZnaXRodWIuY29tL2J1cm50",
-            "LWxhYnMveGlvbi94L2p3ay90eXBlc2IGcHJvdG8z"));
+            "aWVuY2VCBMjeHwBSDGF1ZGllbmNlTGlzdBJVChNhdWRpZW5jZV9jbGFpbV9s",
+            "aXN0GAMgAygLMh8ueGlvbi5qd2sudjEuQXVkaWVuY2VDbGFpbUVudHJ5QgTI",
+            "3h8AUhFhdWRpZW5jZUNsYWltTGlzdBJZChVyZXRpcmVkX2F1ZGllbmNlX2xp",
+            "c3QYBCADKAsyHy54aW9uLmp3ay52MS5BdWRpZW5jZUNsYWltRW50cnlCBMje",
+            "HwBSE3JldGlyZWRBdWRpZW5jZUxpc3QiRwoSQXVkaWVuY2VDbGFpbUVudHJ5",
+            "EhkKCGF1ZF9oYXNoGAEgASgMUgdhdWRIYXNoEhYKBnNpZ25lchgCIAEoCVIG",
+            "c2lnbmVyQihaJmdpdGh1Yi5jb20vYnVybnQtbGFicy94aW9uL3gvandrL3R5",
+            "cGVzYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Gogoproto.GogoReflection.Descriptor, global::Xion.Jwk.V1.ParamsReflection.Descriptor, global::Xion.Jwk.V1.AudienceReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Xion.Jwk.V1.GenesisState), global::Xion.Jwk.V1.GenesisState.Parser, new[]{ "Params", "AudienceList" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Xion.Jwk.V1.GenesisState), global::Xion.Jwk.V1.GenesisState.Parser, new[]{ "Params", "AudienceList", "AudienceClaimList", "RetiredAudienceList" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Xion.Jwk.V1.AudienceClaimEntry), global::Xion.Jwk.V1.AudienceClaimEntry.Parser, new[]{ "AudHash", "Signer" }, null, null, null, null)
           }));
     }
     #endregion
@@ -80,6 +87,8 @@ namespace Xion.Jwk.V1 {
     public GenesisState(GenesisState other) : this() {
       params_ = other.params_ != null ? other.params_.Clone() : null;
       audienceList_ = other.audienceList_.Clone();
+      audienceClaimList_ = other.audienceClaimList_.Clone();
+      retiredAudienceList_ = other.retiredAudienceList_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -118,6 +127,35 @@ namespace Xion.Jwk.V1 {
       get { return audienceList_; }
     }
 
+    /// <summary>Field number for the "audience_claim_list" field.</summary>
+    public const int AudienceClaimListFieldNumber = 3;
+    private static readonly pb::FieldCodec<global::Xion.Jwk.V1.AudienceClaimEntry> _repeated_audienceClaimList_codec
+        = pb::FieldCodec.ForMessage(26, global::Xion.Jwk.V1.AudienceClaimEntry.Parser);
+    private readonly pbc::RepeatedField<global::Xion.Jwk.V1.AudienceClaimEntry> audienceClaimList_ = new pbc::RepeatedField<global::Xion.Jwk.V1.AudienceClaimEntry>();
+    /// <summary>
+    /// List of all audience claims
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::Xion.Jwk.V1.AudienceClaimEntry> AudienceClaimList {
+      get { return audienceClaimList_; }
+    }
+
+    /// <summary>Field number for the "retired_audience_list" field.</summary>
+    public const int RetiredAudienceListFieldNumber = 4;
+    private static readonly pb::FieldCodec<global::Xion.Jwk.V1.AudienceClaimEntry> _repeated_retiredAudienceList_codec
+        = pb::FieldCodec.ForMessage(34, global::Xion.Jwk.V1.AudienceClaimEntry.Parser);
+    private readonly pbc::RepeatedField<global::Xion.Jwk.V1.AudienceClaimEntry> retiredAudienceList_ = new pbc::RepeatedField<global::Xion.Jwk.V1.AudienceClaimEntry>();
+    /// <summary>
+    /// List of audience names that were deleted or renamed. Only the module
+    /// authority can claim them again.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::Xion.Jwk.V1.AudienceClaimEntry> RetiredAudienceList {
+      get { return retiredAudienceList_; }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -135,6 +173,8 @@ namespace Xion.Jwk.V1 {
       }
       if (!object.Equals(Params, other.Params)) return false;
       if(!audienceList_.Equals(other.audienceList_)) return false;
+      if(!audienceClaimList_.Equals(other.audienceClaimList_)) return false;
+      if(!retiredAudienceList_.Equals(other.retiredAudienceList_)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -144,6 +184,8 @@ namespace Xion.Jwk.V1 {
       int hash = 1;
       if (params_ != null) hash ^= Params.GetHashCode();
       hash ^= audienceList_.GetHashCode();
+      hash ^= audienceClaimList_.GetHashCode();
+      hash ^= retiredAudienceList_.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -167,6 +209,8 @@ namespace Xion.Jwk.V1 {
         output.WriteMessage(Params);
       }
       audienceList_.WriteTo(output, _repeated_audienceList_codec);
+      audienceClaimList_.WriteTo(output, _repeated_audienceClaimList_codec);
+      retiredAudienceList_.WriteTo(output, _repeated_retiredAudienceList_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -182,6 +226,8 @@ namespace Xion.Jwk.V1 {
         output.WriteMessage(Params);
       }
       audienceList_.WriteTo(ref output, _repeated_audienceList_codec);
+      audienceClaimList_.WriteTo(ref output, _repeated_audienceClaimList_codec);
+      retiredAudienceList_.WriteTo(ref output, _repeated_retiredAudienceList_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -196,6 +242,8 @@ namespace Xion.Jwk.V1 {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(Params);
       }
       size += audienceList_.CalculateSize(_repeated_audienceList_codec);
+      size += audienceClaimList_.CalculateSize(_repeated_audienceClaimList_codec);
+      size += retiredAudienceList_.CalculateSize(_repeated_retiredAudienceList_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -215,6 +263,8 @@ namespace Xion.Jwk.V1 {
         Params.MergeFrom(other.Params);
       }
       audienceList_.Add(other.audienceList_);
+      audienceClaimList_.Add(other.audienceClaimList_);
+      retiredAudienceList_.Add(other.retiredAudienceList_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -241,6 +291,14 @@ namespace Xion.Jwk.V1 {
             audienceList_.AddEntriesFrom(input, _repeated_audienceList_codec);
             break;
           }
+          case 26: {
+            audienceClaimList_.AddEntriesFrom(input, _repeated_audienceClaimList_codec);
+            break;
+          }
+          case 34: {
+            retiredAudienceList_.AddEntriesFrom(input, _repeated_retiredAudienceList_codec);
+            break;
+          }
         }
       }
     #endif
@@ -265,6 +323,250 @@ namespace Xion.Jwk.V1 {
           }
           case 18: {
             audienceList_.AddEntriesFrom(ref input, _repeated_audienceList_codec);
+            break;
+          }
+          case 26: {
+            audienceClaimList_.AddEntriesFrom(ref input, _repeated_audienceClaimList_codec);
+            break;
+          }
+          case 34: {
+            retiredAudienceList_.AddEntriesFrom(ref input, _repeated_retiredAudienceList_codec);
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// AudienceClaimEntry is an audience name hash and the account recorded for it:
+  /// the claim holder for a claim, the last admin for a retired name.
+  /// </summary>
+  public sealed partial class AudienceClaimEntry : pb::IMessage<AudienceClaimEntry>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<AudienceClaimEntry> _parser = new pb::MessageParser<AudienceClaimEntry>(() => new AudienceClaimEntry());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<AudienceClaimEntry> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Xion.Jwk.V1.GenesisReflection.Descriptor.MessageTypes[1]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public AudienceClaimEntry() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public AudienceClaimEntry(AudienceClaimEntry other) : this() {
+      audHash_ = other.audHash_;
+      signer_ = other.signer_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public AudienceClaimEntry Clone() {
+      return new AudienceClaimEntry(this);
+    }
+
+    /// <summary>Field number for the "aud_hash" field.</summary>
+    public const int AudHashFieldNumber = 1;
+    private pb::ByteString audHash_ = pb::ByteString.Empty;
+    /// <summary>
+    /// SHA-256 hash of the audience name
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pb::ByteString AudHash {
+      get { return audHash_; }
+      set {
+        audHash_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "signer" field.</summary>
+    public const int SignerFieldNumber = 2;
+    private string signer_ = "";
+    /// <summary>
+    /// Bech32 account address
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Signer {
+      get { return signer_; }
+      set {
+        signer_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as AudienceClaimEntry);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(AudienceClaimEntry other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (AudHash != other.AudHash) return false;
+      if (Signer != other.Signer) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (AudHash.Length != 0) hash ^= AudHash.GetHashCode();
+      if (Signer.Length != 0) hash ^= Signer.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (AudHash.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteBytes(AudHash);
+      }
+      if (Signer.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(Signer);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (AudHash.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteBytes(AudHash);
+      }
+      if (Signer.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(Signer);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (AudHash.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeBytesSize(AudHash);
+      }
+      if (Signer.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Signer);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(AudienceClaimEntry other) {
+      if (other == null) {
+        return;
+      }
+      if (other.AudHash.Length != 0) {
+        AudHash = other.AudHash;
+      }
+      if (other.Signer.Length != 0) {
+        Signer = other.Signer;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            AudHash = input.ReadBytes();
+            break;
+          }
+          case 18: {
+            Signer = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            AudHash = input.ReadBytes();
+            break;
+          }
+          case 18: {
+            Signer = input.ReadString();
             break;
           }
         }
