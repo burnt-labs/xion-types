@@ -104,3 +104,10 @@ None — publish workflows are called as part of the release flow but don't trig
 | `CRATESIO_ACCESS_TOKEN` | crates.io publish |
 | `COCOAPODS_TRUNK_TOKEN` | CocoaPods publish |
 | `GITHUB_TOKEN` | PR creation, branch push |
+
+## Learned rules
+
+<!-- tribunal:learned-rules:start -->
+- Pass release-tag inputs to shell steps through `env` and quoted shell variables, not `${{ inputs.release_tag }}` inside `run:`; retain the `v<semver>` validation in `publish.yaml` before invoking publishers.
+- Set `ROOT: ${{ github.workspace }}` when invoking the Kotlin or Swift CI scripts from artifact-only publish jobs with scripts checked out under `repo/`; keep their `ROOT` override ahead of the `git rev-parse` fallback.
+<!-- tribunal:learned-rules:end -->
