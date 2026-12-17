@@ -1,8 +1,8 @@
 {
   "xion_commit": "697d92f9a34f153c937b27ada14157ff6c946b06",
   "contracts_commit": "3d49b1db16e3f01daf9c7164428584dbc4717c0e",
-  "builder_image_id": "sha256:be232a3bd54d057687609720c60bbcc61688149b0a25cf74bcbe4681f46e4817",
-  "builder_archive_sha256": "3855f31b6b40ed25fbf93bb8e57aafc4641fbdbff5b5865dcd505a8d6fa4a730",
+  "builder_image_id": "sha256:92e02d6df8e4fd4a64278713b40b36f95b5a5286553f3f18475f9a5873dca2f9",
+  "builder_archive_sha256": "45885b78a26f36612d2b191d601a1a3e8920197834e63e6cc3279979e1587e04",
   "source_manifest_sha256": "5b8b2afd2c4c257e962893fcd098fdb35aa8589186de625559a22a64feeaea1d",
   "rust_generators": {
     "buf": "1.54.0",
