@@ -1,13 +1,14 @@
 ---
-title: Generation provenance records build inputs and builder artifacts
+title: Generation provenance records the shared builder instance
 type: module
-scope: "{generation-provenance.json,.github/workflows/release.yaml}"
+scope: "{generation-provenance.json,.github/workflows/release.yaml,Makefile}"
 confidence: 0.99
-sources: [125, 126]
-updated: 2026-12-06
+sources: [129, 130, 131]
+updated: 2026-12-18
 ---
-`generation-provenance.json` records the resolved upstream commits and the builder used for a generation run, not a hash of generated language output.
-In `release.yaml`, `builder_image_id` comes from Docker image inspection, `builder_archive_sha256` hashes the saved image tarball, and `source_manifest_sha256` hashes `scripts/proto-sources.conf`.
-The assembly job downloads this JSON alongside generated artifacts and stages both before deciding whether to create a PR.
-Consequently, a provenance-only PR can occur even when regenerated language files are unchanged, as in #125 and #126; assess those fields against their input/artifact meanings rather than inferring missing generated changes.
-Related release identity: [[release-version-sha-suffix]].
+`generation-provenance.json` identifies the release's builder artifact, not a checksum of generated types.
+In `.github/workflows/release.yaml:124-170`, the build job saves one Docker image, records its inspected ID and tarball SHA-256, and uploads both provenance and image artifacts.
+Every language job loads that same tarball; `Makefile:23-31` reuses the loaded image instead of rebuilding it.
+`source_manifest_sha256` hashes `scripts/proto-sources.conf` itself, while resolved upstream commits are recorded separately.
+The assembly job downloads provenance and stages it alongside generated directories, so a provenance-only PR can occur without generated-type changes (as in PRs #129–#131).
+Review these fields as build/source identity; changed builder hashes alone do not establish a generated API change or source-manifest drift.
