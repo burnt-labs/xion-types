@@ -24,7 +24,7 @@
         "medium": 4
       }
     },
-    "duration_s": 804.2,
+    "duration_s": 848.2,
     "held": 4,
     "held_by_stage": {
       "no_scenario": 0,
@@ -40,28 +40,28 @@
       "unruled": 0
     },
     "outcomes": {
-      "posted": 14
+      "posted": 15
     },
     "outside_diff": 0,
     "posted": 2,
     "pre_existing": 10,
     "raised": 16,
     "refuted": 0,
-    "reviews": 14,
+    "reviews": 15,
     "tokens": {
-      "billed_input": 1102641,
-      "cache_read": 179968,
+      "billed_input": 1137343,
+      "cache_read": 187438,
       "cache_write": 0,
-      "input": 1102641,
-      "output": 20282
+      "input": 1137343,
+      "output": 20550
     },
     "tokens_per_posted_finding": {
-      "billed_input": 551320,
-      "output": 10141
+      "billed_input": 568672,
+      "output": 10275
     },
     "window_days": 30
   },
-  "generated_at": "2026-12-17T02:43:34+00:00",
+  "generated_at": "2026-12-18T02:45:20+00:00",
   "users": {
     "2xburnt": {
       "accepts": 1,
