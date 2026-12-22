@@ -110,4 +110,6 @@ None — publish workflows are called as part of the release flow but don't trig
 <!-- tribunal:learned-rules:start -->
 - Pass release-tag inputs to shell steps through `env` and quoted shell variables, not `${{ inputs.release_tag }}` inside `run:`; retain the `v<semver>` validation in `publish.yaml` before invoking publishers.
 - Set `ROOT: ${{ github.workspace }}` when invoking the Kotlin or Swift CI scripts from artifact-only publish jobs with scripts checked out under `repo/`; keep their `ROOT` override ahead of the `git rev-parse` fallback.
+
+- Tribunal's data for this repository (review guidance, memory notes and feedback records) is kept at https://github.com/burnt-labs/xion-types/tree/tribunal/data; what is kept and who can read it: https://github.com/burnt-labs/tribunal/blob/main/docs/data-policy.md. It is private: ask a Tribunal maintainer for read access.
 <!-- tribunal:learned-rules:end -->
